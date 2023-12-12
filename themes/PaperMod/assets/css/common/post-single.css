@@ -203,9 +203,10 @@
     display: block;
     margin: auto 0;
     padding: 10px;
-    color: rgb(213, 213, 214);
-    background: var(--hljs-bg) !important;
-    border-radius: var(--radius);
+    color: black;
+    /* color: rgb(213, 213, 214); pnry */ 
+    /* background: var(--hljs-bg) !important; */
+    /* border-radius: var(--radius); */
     overflow-x: auto;
     word-break: break-all;
 }
@@ -213,7 +214,11 @@
 .post-content blockquote {
     margin: 20px 0;
     padding: 0 14px;
+    /* border-inline-start: 3px solid var(--primary); pnry*/
     border-inline-start: 3px solid var(--primary);
+    font-style: italic;
+    overflow-x: auto;
+    word-break: break-all;
 }
 
 .post-content hr {

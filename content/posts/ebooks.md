@@ -4,9 +4,9 @@ title = "eBooks"
 
 ### 1. Pa-Auk Tawya Meditation Manual (new font)
 
-+ [Download all (~ 6.1 MB)](https://vpnry.github.io/paauk/docs/Pa-Auk_Meditation_Manual.zip)
++ [Download Pa-Auk_Meditation_Manual.zip (~ 6.1 MB)](https://vpnry.github.io/paauk/docs/Pa-Auk_Meditation_Manual.zip)
 
-It consists of the following eBooks:
+The above zip file consists of the following eBooks:
 
 ```text 
 
