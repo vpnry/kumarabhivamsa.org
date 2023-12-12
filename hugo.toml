@@ -1,0 +1,41 @@
+baseURL = 'https://kumarabhivamsa.org'
+languageCode = 'en-us'
+title = 'Ashin Kumārābhivaṃsa'
+
+theme = "PaperMod"
+enableRobotsTXT = true
+
+[params]
+    defaultTheme = "light"
+    
+[menu]
+
+    [[menu.main]]
+    identifier = "ebooks"
+    url = "/posts/ebooks"
+    name = "📚 eBooks"
+    weight = 1
+
+    [[menu.main]]
+    identifier = "dhammatalks"
+    url = "/posts/dhammatalks"
+    name = "🎙️ Dhamma talks"
+    weight = 2
+
+    [[menu.main]]
+    identifier = "biography"
+    url = "/posts/biography"
+    name = "📜 Biography"
+    weight = 3
+
+  [params.assets]
+  favicon = "/icons/favicon-16x16.png"
+  favicon16x16 = "/icons/favicon-16x16.png"
+  favicon32x32 = "/icons/favicon-32x32.png"
+  apple_touch_icon = "/icons/apple-touch-icon.png"
+  safari_pinned_tab = "/icons/apple-touch-icon.png"
+
+  [params.label]
+  text = "Home"
+  icon = "/icons/apple-touch-icon.png"
+  iconHeight = 20
