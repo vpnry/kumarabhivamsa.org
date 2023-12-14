@@ -41,7 +41,7 @@ Pa-Auk_Meditation_Manual
 
 
 
-- Download [Pātimokkha rules in brief.pdf (~ 485 KB)](</ebooks/Pātimokkha Rules in Brief Ver 2023.pdf>)
+- Download [Pātimokkha rules in brief.pdf (< 1MB)](</ebooks/Pātimokkha Rules in Brief Ver 2023.pdf>)
  
 
 > The present text is not a literal translation of the bhikkhu pātimokkha, but a rendering of it, taken from various sources and meant to provide an easy to read yet accurate summary of the training rules for monks.
