@@ -1,14 +1,14 @@
 +++
 title = "eBooks"
 +++
-
+ 
 ### 1. Pa-Auk Tawya Meditation Manual (new font)
 
 
-{{< figure src="/images/paaukmeditationmanual.webp" height="60%" width="60%" >}}
+{{< figure src="/images/paaukmeditationmanual.webp" height="90%" width="90%" >}}
 
++ Download Pa-Auk_Meditation_Manual.zip (~ 6.1 MB)](https://vpnry.github.io/paauk/docs/Pa-Auk_Meditation_Manual.zip)
 
-+ [Download Pa-Auk_Meditation_Manual.zip (~ 6.1 MB)](https://vpnry.github.io/paauk/docs/Pa-Auk_Meditation_Manual.zip)
 
 The above zip file consists of the following eBooks:
 
@@ -37,7 +37,7 @@ Pa-Auk_Meditation_Manual
 ### 2. Pātimokkha rules in brief
 
 
-{{< figure src="/images/patimokkhabrief.webp" height="60%" width="60%"  >}}
+{{< figure src="/images/patimokkhabrief.webp" height="90%" width="90%"  >}}
 
 
 
@@ -49,7 +49,7 @@ Pa-Auk_Meditation_Manual
 
 ### 3. Essential Factors for Meditation Practice - Padhāniyaṅga Sutta & Meghiya Sutta
 
-{{< figure src="/images/essentialfactors.webp" height="60%" width="60%" >}}
+{{< figure src="/images/essentialfactors.webp" height="90%" width="90%" >}}
 
 
 - Download [Essential Factors for Meditation Practice - Padhāniyaṅga Sutta & Meghiya Sutta.pdf (~ 1.3 MB)](</ebooks/Essential Factors for Meditation Practice (Padhāniyaṅga Sutta & Meghiya Sutta).pdf>)
@@ -63,7 +63,7 @@ relate tremendously to the practice of meditation. I hope this booklet will supp
 ### 4. နိဗ္ဗာန်ရောက်ကြောင်း အကျင့်ကောင်း
 
 
-{{< figure src="/images/tonibbanmm.webp" height="60%" width="60%"  >}}
+{{< figure src="/images/tonibbanmm.webp" height="90%" width="90%"  >}}
 
 - Download  [နိဗ္ဗာန်ရောက်ကြောင်း အကျင့်ကောင်း (ဓမ္မဒါန).pdf (~ 10 MB scanned PDF)](</ebooks/နိဗ္ဗာန်ရောက်ကြောင်း အကျင့်ကောင်း (ဓမ္မဒါန).pdf>)
 
