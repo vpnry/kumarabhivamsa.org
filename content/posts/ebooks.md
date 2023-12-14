@@ -6,6 +6,8 @@ title = "eBooks"
 
 + [Download Pa-Auk_Meditation_Manual.zip (~ 6.1 MB)](https://vpnry.github.io/paauk/docs/Pa-Auk_Meditation_Manual.zip)
 
+{{< figure src="/images/paaukmeditationmanual.webp" height="60%" width="60%" >}}
+
 The above zip file consists of the following eBooks:
 
 ```text 
