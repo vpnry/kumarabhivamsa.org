@@ -1,5 +1,5 @@
 +++
-title = "Sayadaw Kumārābhivaṃsa"
+title = "Sayadaw Kumarabhivamsa"
 +++
 
 ### 1. Pa-Auk Tawya Meditation Manual (new font)

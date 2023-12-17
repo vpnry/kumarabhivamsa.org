@@ -1,6 +1,6 @@
 +++
 type = 'page'
-title = 'Biography'
+title = 'Sayadaw Kumarabhivamsa's Biography'
 +++
 
 {{< figure src="/images/kumarabhivamsa.jpg" height="180" width="130" title="Sayadaw U Kumārābhivaṃsa's Biography" >}}
