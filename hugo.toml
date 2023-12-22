@@ -1,6 +1,6 @@
 baseURL = 'https://kumarabhivamsa.org'
 languageCode = 'en-us'
-title = 'Sayadaw Kumārābhivaṃsa'
+title = 'Sayadaw Kumarabhivamsa'
 
 theme = "PaperMod"
 enableRobotsTXT = true
