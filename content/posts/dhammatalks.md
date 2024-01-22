@@ -20,6 +20,19 @@ title = 'Dhamma Talks'
 
 {{< youtube dHuYtz0zLUQ >}}
 
+---
+
+### Instruction to Samatha and Vipassanā
+
+#### 3. Instruction to Samatha and Vipassanā
+
+{{< youtube OnsG1BBsE-Q >}}
+
+---
+#### 4. Four elements meditation and Vipassanā
+
+{{< youtube ei_DSTDvOiw >}}
+
 
 ---
 
