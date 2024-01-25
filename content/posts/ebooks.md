@@ -1,7 +1,9 @@
 +++
 title = "eBooks"
 +++
- 
+
+# eBooks
+
 ### 1. Pa-Auk Tawya Meditation Manual (new font)
 
 
@@ -70,27 +72,40 @@ relate tremendously to the practice of meditation. I hope this booklet will supp
 
 ---
 
-## Presentation slices
+# Presentation slices
 
-> Mettā Bhāvanā talks 
+## 1. Mettā Bhāvanā talks 
 
-### 1. Loving-kindness Meditation (Mettā Bhāvanā)
+### 1.1 Loving-kindness Meditation (Mettā Bhāvanā)
 
 {{< figure src="/images/Metta_bhavana_Slice.webp" height="90%" width="90%"  >}}
 
 - Download [Metta_bhavana_Slice.pdf (~3.6 MB)](</ebooks/Metta_bhavana_Slice.pdf>)
 
 
-### 2. Mettā Bhāvanā According to Mettasutta
+### 1.2 Mettā Bhāvanā According to Mettasutta
 
 {{< figure src="/images/Mettabhavana_according_to_mettasutta_Slice.webp" height="90%" width="90%"  >}}
 
 - Download [Mettabhavana_according_to_mettasutta_Slice.pdf (~4.1 MB)](</ebooks/Mettabhavana_according_to_mettasutta_Slice.pdf>)
 
 
-### 3. Benefits of Developing Loving-kindness Meditation (Mettā Bhāvanā)
+### 1.3 Benefits of Developing Loving-kindness Meditation (Mettā Bhāvanā)
 
 {{< figure src="/images/Mettabhavana_benefits_Slice.webp" height="90%" width="90%"  >}}
 
 - Download [Mettabhavana_benefits_Slice.pdf (~2.6 MB)](</ebooks/Mettabhavana_benefits_Slice.pdf>)
+
+---
+
+## 2. Other talks
+
+### 2.1 The New Year 2024 Dhamma Talk
+
+{{< figure src="/images/TheNewYear2024DhammaTalk_Slice.webp" height="90%" width="90%"  >}}
+
+- Download [TheNewYear2024DhammaTalk_Slice.pdf (~4.8 MB)](</ebooks/TheNewYear2024DhammaTalk_Slice.pdf>)
+
+
+
 
