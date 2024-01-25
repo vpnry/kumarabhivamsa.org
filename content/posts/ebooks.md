@@ -2,7 +2,6 @@
 title = "eBooks"
 +++
 
-# eBooks
 
 ### 1. Pa-Auk Tawya Meditation Manual (new font)
 
