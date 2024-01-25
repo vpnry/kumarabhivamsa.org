@@ -2,6 +2,8 @@
 title = "Sayadaw Kumarabhivamsa"
 +++
 
+> For a complete list of eBooks, check [eBooks](/posts/ebooks/)
+
 ### 1. Pa-Auk Tawya Meditation Manual (new font)
 
 
