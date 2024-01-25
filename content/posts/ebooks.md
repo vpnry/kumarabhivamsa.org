@@ -68,4 +68,34 @@ relate tremendously to the practice of meditation. I hope this booklet will supp
 - Download  [နိဗ္ဗာန်ရောက်ကြောင်း အကျင့်ကောင်း (ဓမ္မဒါန).pdf (~ 10 MB scanned PDF)](</ebooks/နိဗ္ဗာန်ရောက်ကြောင်း အကျင့်ကောင်း (ဓမ္မဒါန).pdf>)
 
 
+---
+
+## Presentation slices
+Mettabhavana_according_to_mettasutta_Slice.webp
+Metta_bhavana_Slice.webp
+.webp
+
+### Loving-kindness Meditation
+
+{{< figure src="/images/Metta_bhavana_Slice.webp" height="90%" width="90%"  >}}
+
+- Download [Metta_bhavana_Slice.pdf (~3.6 MB)](</ebooks/Metta_bhavana_Slice.pdf>)
+
+
+### Benefits of Developing Loving-kindness (mettā) Meditation
+
+{{< figure src="/images/Mettabhavana_benefits_Slice.webp" height="90%" width="90%"  >}}
+
+- Download [Mettabhavana_benefits_Slice.pdf (~2.6 MB)](</ebooks/Mettabhavana_benefits_Slice.pdf>)
+
+
+### Mettā Bhāvanā According to Mettasutta
+
+{{< figure src="/images/Mettabhavana_according_to_mettasutta_Slice.webp" height="90%" width="90%"  >}}
+
+- Download [Mettabhavana_according_to_mettasutta_Slice.pdf (~4.1 MB)](</ebooks/Mettabhavana_according_to_mettasutta_Slice.pdf>)
+
+
+
+
 
