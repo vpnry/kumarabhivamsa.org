@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kumara Abhivamsa — Preserving Sacred Heritage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        saffron: {
+                            50: '#FFF9F0',
+                            100: '#FFF0D6',
+                            200: '#FFE0AD',
+                            300: '#FFCB7D',
+                            400: '#FFB047',
+                            500: '#E8922A',
+                            600: '#C9701A',
+                            700: '#A85218',
+                            800: '#8A4119',
+                            900: '#733718',
+                        },
+                        temple: {
+                            50: '#F7F3EE',
+                            100: '#EDE5D8',
+                            200: '#DCC9B0',
+                            300: '#C6A479',
+                            400: '#B48B56',
+                            500: '#A67541',
+                            600: '#8E5E35',
+                            700: '#72482E',
+                            800: '#5F3B2A',
+                            900: '#513229',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Crimson Pro', serif; }
+        html { scroll-behavior: smooth; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(114, 72, 46, 0.85) 0%, rgba(42, 28, 20, 0.7) 50%, rgba(0, 0, 0, 0.6) 100%);
+        }
+
+        .om-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23E8922A' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .decorative-border {
+            border-image: repeating-linear-gradient(90deg, #C9701A 0px, #C9701A 8px, transparent 8px, transparent 16px) 4;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-animation { animation: float 6s ease-in-out infinite; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-slow { animation: spin-slow 30s linear infinite; }
+
+        .mandala-bg {
+            opacity: 0.03;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #C9701A;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .toast {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center space-x-2 group">
+                    <div class="w-9 h-9 bg-saffron-600 rounded-full flex items-center justify-center text-white font-serif font-semibold text-lg shadow-md group-hover:bg-saffron-700 transition-colors">
+                        क
+                    </div>
+                    <span class="font-serif text-xl font-medium text-white nav-brand-text transition-colors">Kumara Abhivamsa</span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="nav-link text-sm font-medium text-white/90 hover:text-white transition-colors">About</a>
+                    <a href="#traditions" class="nav-link text-sm font-medium text-white/90 hover:text-white transition-colors">Traditions</a>
+                    <a href="#events" class="nav-link text-sm font-medium text-white/90 hover:text-white transition-colors">Events</a>
+                    <a href="#gallery" class="nav-link text-sm font-medium text-white/90 hover:text-white transition-colors">Gallery</a>
+                    <a href="#teachings" class="nav-link text-sm font-medium text-white/90 hover:text-white transition-colors">Teachings</a>
+                    <a href="#contact" class="bg-saffron-600 hover:bg-saffron-700 text-white px-5 py-2 rounded-full text-sm font-medium transition-colors shadow-sm">Test</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="md:hidden text-white p-2" aria-label="Open menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div id="mobile-menu" class="hidden md:hidden bg-temple-900/95 backdrop-blur-md border-t border-white/10">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#about" class="block text-white/90 hover:text-white py-2 text-sm font-medium mobile-nav-link">About</a>
+                <a href="#traditions" class="block text-white/90 hover:text-white py-2 text-sm font-medium mobile-nav-link">Traditions</a>
+                <a href="#events" class="block text-white/90 hover:text-white py-2 text-sm font-medium mobile-nav-link">Events</a>
+                <a href="#gallery" class="block text-white/90 hover:text-white py-2 text-sm font-medium mobile-nav-link">Gallery</a>
+                <a href="#teachings" class="block text-white/90 hover:text-white py-2 text-sm font-medium mobile-nav-link">Teachings</a>
+                <a href="#contact" class="block bg-saffron-600 hover:bg-saffron-700 text-white px-5 py-2.5 rounded-full text-sm font-medium transition-colors text-center mt-2">Test</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+        <img src="https://picsum.photos/seed/ancient-temple-dawn/1920/1080.jpg" alt="Temple at dawn" class="absolute inset-0 w-full h-full object-cover">
+        <div class="hero-gradient absolute inset-0"></div>
+
+        <!-- Decorative Mandala -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] md:w-[800px] md:h-[800px] mandala-bg spin-slow pointer-events-none">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="#C9701A">
+                <circle cx="100" cy="100" r="95" fill="none" stroke="#C9701A" stroke-width="0.5"/>
+                <circle cx="100" cy="100" r="75" fill="none" stroke="#C9701A" stroke-width="0.5"/>
+                <circle cx="100" cy="100" r="55" fill="none" stroke="#C9701A" stroke-width="0.5"/>
+                <g transform="translate(100,100)">
+                    <g id="petal">
+                        <ellipse cx="0" cy="-60" rx="12" ry="30" fill="none" stroke="#C9701A" stroke-width="0.5"/>
+                    </g>
+                    <use href="#petal" transform="rotate(30)"/>
+                    <use href="#petal" transform="rotate(60)"/>
+                    <use href="#petal" transform="rotate(90)"/>
+                    <use href="#petal" transform="rotate(120)"/>
+                    <use href="#petal" transform="rotate(150)"/>
+                    <use href="#petal" transform="rotate(180)"/>
+                    <use href="#petal" transform="rotate(210)"/>
+                    <use href="#petal" transform="rotate(240)"/>
+                    <use href="#petal" transform="rotate(270)"/>
+                    <use href="#petal" transform="rotate(300)"/>
+                    <use href="#petal" transform="rotate(330)"/>
+                </g>
+            </svg>
+        </div>
+
+        <div class="relative z-10 text-center px-4 sm:px-6 max-w-4xl mx-auto">
+            <div class="animate-fade-in-up">
+                <p class="text-saffron-300 text-sm md:text-base font-medium tracking-widest uppercase mb-4">ॐ श्री कुमाराय नमः</p>
+            </div>
+            <h1 class="animate-fade-in-up delay-100 text-4xl md:text-6xl lg:text-7xl font-serif font-medium text-white leading-tight tracking-tight">
+                Preserving the<br>
+                <span class="text-saffron-300">Sacred Heritage</span>
+            </h1>
+            <p class="animate-fade-in-up delay-200 mt-6 md:mt-8 text-base md:text-lg text-white/80 max-w-2xl mx-auto leading-relaxed font-light">
+                Dedicated to the preservation, practice, and propagation of the Kumara tradition — nurturing spiritual growth through ancient wisdom and living practice.
+            </p>
+            <div class="animate-fade-in-up delay-400 mt-8 md:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#about" class="bg-saffron-600 hover:bg-saffron-700 text-white px-8 py-3.5 rounded-full font-medium shadow-lg hover:shadow-xl transition-all flex items-center space-x-2">
+                    <span>Explore Our Heritage</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="#events" class="border border-white/30 hover:border-white/60 text-white px-8 py-3.5 rounded-full font-medium transition-all hover:bg-white/10">
+                    Upcoming Events
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-6 h-6 text-white/60"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 md:py-28 bg-white om-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div>
+                    <p class="text-saffron-600 text-sm font-medium tracking-widest uppercase mb-3">Our Heritage</p>
+                    <h2 class="text-3xl md:text-4xl font-serif font-medium text-temple-900 tracking-tight">
+                        A Living Tradition<br>Spanning Millennia
+                    </h2>
+                    <div class="w-16 h-1 bg-saffron-500 rounded-full mt-5 mb-6"></div>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        Kumara Abhivamsa represents an unbroken lineage of spiritual practice and Vedic scholarship, rooted in the worship of Lord Kumara — also revered as Skanda, Murugan, and Kartikeya — the divine commander of celestial forces and the embodiment of spiritual wisdom.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        Our organization is committed to preserving the rituals, hymns, and philosophical teachings that have been transmitted through generations of practitioners. We believe that these ancient traditions offer profound guidance for navigating the complexities of modern life.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed mb-8">
+                        Through regular satsangs, Vedic chanting sessions, scripture study classes, and community seva, we keep the flame of this sacred tradition alive and accessible to sincere seekers.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center p-4 bg-saffron-50 rounded-xl">
+                            <p class="text-3xl font-serif font-medium text-saffron-700">25+</p>
+                            <p class="text-sm text-gray-500 mt-1">Years of Service</p>
+                        </div>
+                        <div class="text-center p-4 bg-saffron-50 rounded-xl">
+                            <p class="text-3xl font-serif font-medium text-saffron-700">5000+</p>
+                            <p class="text-sm text-gray-500 mt-1">Families Connected</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://picsum.photos/seed/temple-interior-gold/800/600.jpg" alt="Temple interior" class="w-full h-80 md:h-[500px] object-cover rounded-2xl shadow-xl">
+                    <div class="absolute -bottom-6 -left-6 bg-temple-900 text-white p-6 rounded-xl shadow-lg max-w-[240px] hidden md:block">
+                        <p class="font-serif text-lg font-medium italic">"Where tradition meets transformation"</p>
+                    </div>
+                    <!-- Decorative element -->
+                    <div class="absolute -top-4 -right-4 w-24 h-24 border-2 border-saffron-200 rounded-2xl -z-10"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Traditions Section -->
+    <section id="traditions" class="py-20 md:py-28 bg-temple-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <p class="text-saffron-600 text-sm font-medium tracking-widest uppercase mb-3">Sacred Practices</p>
+                <h2 class="text-3xl md:text-4xl font-serif font-medium text-temple-900 tracking-tight">Pillars of Our Tradition</h2>
+                <p class="mt-4 text-gray-500 max-w-2xl mx-auto leading-relaxed">Each pillar represents a core aspect of our spiritual practice, creating a holistic path of devotion, knowledge, and service.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-shadow border border-saffron-100 group">
+                    <div class="w-14 h-14 bg-saffron-100 rounded-xl flex items-center justify-center mb-5 group-hover:bg-saffron-600 transition-colors">
+                        <i data-lucide="flame" class="w-7 h-7 text-saffron-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-temple-900 mb-3">Vedic Rituals</h3>
+                    <p class="text-gray-500 leading-relaxed text-sm">Preservation and performance of ancient Vedic rituals including homams, pujas, and abhishekams according to prescribed agamic traditions.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-shadow border border-saffron-100 group">
+                    <div class="w-14 h-14 bg-saffron-100 rounded-xl flex items-center justify-center mb-5 group-hover:bg-saffron-600 transition-colors">
+                        <i data-lucide="book-open" class="w-7 h-7 text-saffron-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-temple-900 mb-3">Scripture Study</h3>
+                    <p class="text-gray-500 leading-relaxed text-sm">In-depth study of Skanda Purana, Kumarasambhavam, Tirumurai, and other sacred texts through guided discourses and discussion groups.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-shadow border border-saffron-100 group">
+                    <div class="w-14 h-14 bg-saffron-100 rounded-xl flex items-center justify-center mb-5 group-hover:bg-saffron-600 transition-colors">
+                        <i data-lucide="music" class="w-7 h-7 text-saffron-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-temple-900 mb-3">Sacred Chanting</h3>
+                    <p class="text-gray-500 leading-relaxed text-sm">Learning and practicing the ancient art of Vedic chanting, including Sanskrit mantras, stotras, and devotional hymns in traditional ragas.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-shadow border border-saffron-100 group">
+                    <div class="w-14 h-14 bg-saffron-100 rounded-xl flex items-center justify-center mb-5 group-hover:bg-saffron-600 transition-colors">
+                        <i data-lucide="heart-handshake" class="w-7 h-7 text-saffron-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-temple-900 mb-3">Community Seva</h3>
+                    <p class="text-gray-500 leading-relaxed text-sm">Selfless service through annadanam, educational support for underprivileged children, healthcare camps, and rural development initiatives.</p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-shadow border border-saffron-100 group">
+                    <div class="w-14 h-14 bg-saffron-100 rounded-xl flex items-center justify-center mb-5 group-hover:bg-saffron-600 transition-colors">
+                        <i data-lucide="graduation-cap" class="w-7 h-7 text-saffron-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-temple-900 mb-3">Gurukula Education</h3>
+                    <p class="text-gray-500 leading-relaxed text-sm">Traditional residential education in Vedic studies, Sanskrit, astrology, and temple arts under the guidance of experienced acharyas.</p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-shadow border border-saffron-100 group">
+                    <div class="w-14 h-14 bg-saffron-100 rounded-xl flex items-center justify-center mb-5 group-hover:bg-saffron-600 transition-colors">
+                        <i data-lucide="sun" class="w-7 h-7 text-saffron-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-temple-900 mb-3">Festival Celebrations</h3>
+                    <p class="text-gray-500 leading-relaxed text-sm">Grand celebrations of Vaikasi Visagam, Skanda Shashti, Thai Pusam, and other sacred festivals with traditional fervor and devotion.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="py-20 md:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <p class="text-saffron-600 text-sm font-medium tracking-widest uppercase mb-3">Upcoming</p>
+                    <h2 class="text-3xl md:text-4xl font-serif font-medium text-temple-900 tracking-tight">Sacred Events</h2>
+                </div>
+                <a href="#" class="mt-4 md:mt-0 text-saffron-600 hover:text-saffron-700 font-medium text-sm flex items-center space-x-1 transition-colors">
+                    <span>View all events</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Event 1 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl mb-4">
+                        <img src="https://picsum.photos/seed/festival-lights-india/600/400.jpg" alt="Skanda Shashti" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-saffron-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium">
+                            Festival
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3 text-xs text-gray-400 mb-2">
+                        <span class="flex items-center"><i data-lucide="calendar" class="w-3.5 h-3.5 mr-1"></i> Nov 12-18, 2025</span>
+                        <span class="flex items-center"><i data-lucide="map-pin" class="w-3.5 h-3.5 mr-1"></i> Main Temple</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-temple-900 group-hover:text-saffron-700 transition-colors">Skanda Shashti Mahotsavam</h3>
+                    <p class="text-gray-500 text-sm mt-2 leading-relaxed">Six-day grand festival celebrating the victory of Lord Murugan over Surapadman, culminating in divine marriage ceremony.</p>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl mb-4">
+                        <img src="https://picsum.photos/seed/sanskrit-chanting/600/400.jpg" alt="Chanting workshop" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-temple-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium">
+                            Workshop
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3 text-xs text-gray-400 mb-2">
+                        <span class="flex items-center"><i data-lucide="calendar" class="w-3.5 h-3.5 mr-1"></i> Dec 5-7, 2025</span>
+                        <span class="flex items-center"><i data-lucide="map-pin" class="w-3.5 h-3.5 mr-1"></i> Gurukula Hall</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-temple-900 group-hover:text-saffron-700 transition-colors">Vedic Chanting Intensive</h3>
+                    <p class="text-gray-500 text-sm mt-2 leading-relaxed">Three-day immersive workshop on Swarah and Pada paths of Vedic recitation with senior pundits.</p>
+                </div>
+
+                <!-- Event 3 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl mb-4">
+                        <img src="https://picsum.photos/seed/meditation-peace/600/400.jpg" alt="Retreat" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-green-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium">
+                            Retreat
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3 text-xs text-gray-400 mb-2">
+                        <span class="flex items-center"><i data-lucide="calendar" class="w-3.5 h-3.5 mr-1"></i> Jan 15-21, 2026</span>
+                        <span class="flex items-center"><i data-lucide="map-pin" class="w-3.5 h-3.5 mr-1"></i> Ashram Campus</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-temple-900 group-hover:text-saffron-700 transition-colors">New Year Spiritual Retreat</h3>
+                    <p class="text-gray-500 text-sm mt-2 leading-relaxed">Seven-day silent retreat with guided meditation, yoga, and contemplative practices for inner transformation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 md:py-28 bg-temple-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <p class="text-saffron-400 text-sm font-medium tracking-widest uppercase mb-3">Visual Journey</p>
+                <h2 class="text-3xl md:text-4xl font-serif font-medium text-white tracking-tight">From Our Temple</h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="gallery-item relative overflow-hidden rounded-xl cursor-pointer col-span-2 md:col-span-1 md:row-span-2">
+                    <img src="https://picsum.photos/seed/deity-ornate-gold/600/800.jpg" alt="Deity decoration" class="w-full h-64 md:h-full object-cover transition-transform duration-500">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 flex items-end p-6">
+                        <p class="text-white font-serif text-lg">Divine Decoration</p>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden rounded-xl cursor-pointer">
+                    <img src="https://picsum.photos/seed/fire-ritual-homa/600/400.jpg" alt="Homa ritual" class="w-full h-64 object-cover transition-transform duration-500">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 flex items-end p-6">
+                        <p class="text-white font-serif text-lg">Sacred Homa</p>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden rounded-xl cursor-pointer">
+                    <img src="https://picsum.photos/seed/devotees-prayer/600/400.jpg" alt="Devotees" class="w-full h-64 object-cover transition-transform duration-500">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 flex items-end p-6">
+                        <p class="text-white font-serif text-lg">Community Prayer</p>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden rounded-xl cursor-pointer">
+                    <img src="https://picsum.photos/seed/flute-music-indian/600/400.jpg" alt="Music performance" class="w-full h-64 object-cover transition-transform duration-500">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 flex items-end p-6">
+                        <p class="text-white font-serif text-lg">Divine Music</p>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden rounded-xl cursor-pointer">
+                    <img src="https://picsum.photos/seed/flower-offering-temple/600/400.jpg" alt="Flower offerings" class="w-full h-64 object-cover transition-transform duration-500">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 flex items-end p-6">
+                        <p class="text-white font-serif text-lg">Flower Offerings</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teachings Section -->
+    <section id="teachings" class="py-20 md:py-28 bg-saffron-50 om-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <p class="text-saffron-600 text-sm font-medium tracking-widest uppercase mb-3">Wisdom</p>
+                <h2 class="text-3xl md:text-4xl font-serif font-medium text-temple-900 tracking-tight">Sacred Teachings</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Teaching 1 -->
+                <div class="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-saffron-100">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-saffron-100 rounded-full flex items-center justify-center">
+                            <span class="text-saffron-700 font-serif font-semibold">१</span>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-medium text-temple-900 mb-3">The Six Abodes</h3>
+                            <p class="text-gray-500 leading-relaxed text-sm">Lord Murugan's six sacred abodes — Arupadai Veedu — represent the six centers of spiritual consciousness. Each abode corresponds to a stage in the seeker's journey from worldly existence to divine realization.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teaching 2 -->
+                <div class="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-saffron-100">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-saffron-100 rounded-full flex items-center justify-center">
+                            <span class="text-saffron-700 font-serif font-semibold">२</span>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-medium text-temple-900 mb-3">The Vel — Spear of Wisdom</h3>
+                            <p class="text-gray-500 leading-relaxed text-sm">The Vel is not merely a weapon but the embodiment of divine wisdom that pierces through ignorance. It teaches that true knowledge cuts through illusion and reveals the supreme reality within.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teaching 3 -->
+                <div class="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-saffron-100">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-saffron-100 rounded-full flex items-center justify-center">
+                            <span class="text-saffron-700 font-serif font-semibold">३</span>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-medium text-temple-900 mb-3">Two Wives — Action & Knowledge</h3>
+                            <p class="text-gray-500 leading-relaxed text-sm">Devasena and Valli represent the paths of ritualistic worship and devotional love. The Lord embraces both, teaching that spiritual fulfillment comes through the harmony of right action and heartfelt devotion.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teaching 4 -->
+                <div class="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-saffron-100">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-saffron-100 rounded-full flex items-center justify-center">
+                            <span class="text-saffron-700 font-serif font-semibold">४</span>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-medium text-temple-900 mb-3">The Peacock & The Rooster</h3>
+                            <p class="text-gray-500 leading-relaxed text-sm">The peacock that subdues the serpent represents the ego conquered by divine grace. The rooster on the banner heralds the dawn of spiritual awakening, calling seekers to arise from the sleep of ignorance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quote -->
+            <div class="mt-16 text-center max-w-3xl mx-auto">
+                <div class="inline-block mb-4">
+                    <i data-lucide="quote" class="w-10 h-10 text-saffron-300"></i>
+                </div>
+                <blockquote class="font-serif text-2xl md:text-3xl font-light text-temple-800 italic leading-relaxed">
+                    "He who meditates on Lord Kumara, the son of Shiva, with a pure heart, shall cross the ocean of samsara and attain the supreme abode."
+                </blockquote>
+                <p class="mt-4 text-saffron-600 font-medium text-sm">— Skanda Purana</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Schedule Banner -->
+    <section class="bg-temple-900 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+                <div class="p-4">
+                    <i data-lucide="sunrise" class="w-8 h-8 text-saffron-400 mx-auto mb-3"></i>
+                    <p class="font-serif text-lg text-white">5:30 AM</p>
+                    <p class="text-saffron-300 text-sm">Suprabhatham</p>
+                </div>
+                <div class="p-4">
+                    <i data-lucide="flame" class="w-8 h-8 text-saffron-400 mx-auto mb-3"></i>
+                    <p class="font-serif text-lg text-white">8:00 AM</p>
+                    <p class="text-saffron-300 text-sm">Maha Puja</p>
+                </div>
+                <div class="p-4">
+                    <i data-lucide="book-open" class="w-8 h-8 text-saffron-400 mx-auto mb-3"></i>
+                    <p class="font-serif text-lg text-white">6:00 PM</p>
+                    <p class="text-saffron-300 text-sm">Evening Discourse</p>
+                </div>
+                <div class="p-4">
+                    <i data-lucide="moon" class="w-8 h-8 text-saffron-400 mx-auto mb-3"></i>
+                    <p class="font-serif text-lg text-white">8:30 PM</p>
+                    <p class="text-saffron-300 text-sm">Arthajama Puja</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 md:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <p class="text-saffron-600 text-sm font-medium tracking-widest uppercase mb-3">Voices</p>
+                <h2 class="text-3xl md:text-4xl font-serif font-medium text-temple-900 tracking-tight">From Our Community</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-saffron-50 p-8 rounded-2xl border border-saffron-100">
+                    <div class="flex mb-4">
+                        <i data-lucide="star" class="w-4 h-4 text-saffron-500 fill-saffron-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-saffron-500 fill-saffron-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-saffron-500 fill-saffron-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-saffron-500 fill-saffron-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-saffron-500 fill-saffron-500"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6 italic">"The Skanda Shashti celebration here transformed my understanding of devotion. The precision of the rituals and the warmth of the community made me feel truly connected to the divine."</p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-saffron-200 rounded-full flex items-center justify-center">
+                            <span class="text-saffron-700 font-serif font-medium">RS</span>
+                        </div>
+                        <div>
+                            <p class="font-medium text-temple-900 text-sm">Rajesh Sivaraman</p>
+                            <p class="text-gray-400 text-xs">Devotee since 2015</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-saffron-50 p-8 rounded-2xl border border-saffron-100">
+                    <div class="flex mb-4">
+                        <i data-lucide="star" class="w-4 h-4 text-saffron-500 fill-saffron-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-saffron-500 fill-saffron-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-saffron-500 fill-saffron-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-saffron-500 fill-saffron-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-saffron-500 fill-saffron-500"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6 italic">"My children have learned so much through the Gurukula program. The acharyas don't just teach scriptures — they instill values that shape character. This is true education."</p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-saffron-200 rounded-full flex items-center justify-center">
+                            <span class="text-saffron-700 font-serif font-medium">PM</span>
+                        </div>
+                        <div>
+                            <p class="font-medium text-temple-900 text-sm">Priya Murugan</p>
+                            <p class="text-gray-400 text-xs">Parent & Volunteer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-saffron-50 p-8 rounded-2xl border border-saffron-100">
+                    <div class="flex mb-4">
+                        <i data-lucide="star" class="w-4 h-4 text-saffron-500 fill-saffron-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-saffron-500 fill-saffron-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-saffron-500 fill-saffron-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-saffron-500 fill-saffron-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-saffron-500 fill-saffron-500"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6 italic">"The Vedic chanting workshop opened a new dimension in my spiritual practice. Learning the proper swaras and pronunciation has made my daily prayers come alive."</p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-saffron-200 rounded-full flex items-center justify-center">
+                            <span class="text-saffron-700 font-serif font-medium">AK</span>
+                        </div>
+                        <div>
+                            <p class="font-medium text-temple-900 text-sm">Anand Krishnan</p>
+                            <p class="text-gray-400 text-xs">Chanting Student</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 md:py-28 bg-temple-50 om-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+                <div>
+                    <p class="text-saffron-600 text-sm font-medium tracking-widest uppercase mb-3">Reach Out</p>
+                    <h2 class="text-3xl md:text-4xl font-serif font-medium text-temple-900 tracking-tight">Connect With Us</h2>
+                    <div class="w-16 h-1 bg-saffron-500 rounded-full mt-5 mb-6"></div>
+                    <p class="text-gray-600 leading-relaxed mb-8">Whether you wish to learn about our traditions, participate in events, or offer your seva, we welcome you with open arms.</p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 bg-saffron-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-saffron-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-temple-900 text-sm">Temple Address</p>
+                                <p class="text-gray-500 text-sm">Kumara Abhivamsa Trust, Temple Road,<br>Dharmapuri District, Tamil Nadu 636702</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 bg-saffron-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5 text-saffron-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-temple-900 text-sm">Phone</p>
+                                <p class="text-gray-500 text-sm">+91 4342 285 600</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 bg-saffron-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5 text-saffron-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-temple-900 text-sm">Email</p>
+                                <p class="text-gray-500 text-sm">info@kumarabhivamsa.org</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 bg-saffron-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5 text-saffron-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-temple-900 text-sm">Temple Hours</p>
+                                <p class="text-gray-500 text-sm">Morning: 5:30 AM – 12:00 PM<br>Evening: 4:00 PM – 9:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-saffron-100">
+                    <form id="contact-form" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-medium text-temple-900 mb-1.5">First Name</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500 focus:border-transparent transition-all" placeholder="Your first name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-temple-900 mb-1.5">Last Name</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500 focus:border-transparent transition-all" placeholder="Your last name">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-temple-900 mb-1.5">Email</label>
+                            <input type="email" required class="w-full px-4 py-3 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500 focus:border-transparent transition-all" placeholder="your.email@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-temple-900 mb-1.5">Interested In</label>
+                            <select class="w-full px-4 py-3 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500 focus:border-transparent transition-all text-gray-500">
+                                <option value="">Select an area</option>
+                                <option value="rituals">Vedic Rituals</option>
+                                <option value="study">Scripture Study</option>
+                                <option value="chanting">Sacred Chanting</option>
+                                <option value="seva">Community Seva</option>
+                                <option value="gurukula">Gurukula Education</option>
+                                <option value="donation">Donations</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-temple-900 mb-1.5">Message</label>
+                            <textarea rows="4" class="w-full px-4 py-3 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500 focus:border-transparent transition-all resize-none" placeholder="Share your thoughts or questions..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-saffron-600 hover:bg-saffron-700 text-white py-3.5 rounded-lg font-medium shadow-sm hover:shadow-md transition-all flex items-center justify-center space-x-2">
+                            <span>Send Message</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter CTA -->
+    <section class="bg-temple-900 py-16">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <i data-lucide="bell-ring" class="w-10 h-10 text-saffron-400 mx-auto mb-4"></i>
+            <h2 class="text-2xl md:text-3xl font-serif font-medium text-white tracking-tight mb-3">Stay Connected to the Sacred</h2>
+            <p class="text-gray-400 leading-relaxed mb-8">Receive monthly updates on festivals, spiritual discourses, and community events directly to your inbox.</p>
+            <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+                <input type="email" required placeholder="Enter your email" class="flex-1 px-5 py-3.5 rounded-lg bg-temple-800 border border-temple-700 text-white placeholder-gray-500 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500 focus:border-transparent">
+                <button type="submit" class="bg-saffron-600 hover:bg-saffron-700 text-white px-8 py-3.5 rounded-lg font-medium text-sm transition-colors whitespace-nowrap">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-temple-900 border-t border-temple-800 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div class="md:col-span-1">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-9 h-9 bg-saffron-600 rounded-full flex items-center justify-center text-white font-serif font-semibold text-lg">क</div>
+                        <span class="font-serif text-xl font-medium text-white">Kumara Abhivamsa</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Preserving and propagating the sacred tradition of Lord Kumara for the spiritual upliftment of all beings.</p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-10 h-10 bg-temple-800 hover:bg-saffron-600 rounded-full flex items-center justify-center transition-colors">
+                            <i data-lucide="facebook" class="w-4 h-4 text-gray-300"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-temple-800 hover:bg-saffron-600 rounded-full flex items-center justify-center transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4 text-gray-300"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-temple-800 hover:bg-saffron-600 rounded-full flex items-center justify-center transition-colors">
+                            <i data-lucide="youtube" class="w-4 h-4 text-gray-300"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-temple-800 hover:bg-saffron-600 rounded-full flex items-center justify-center transition-colors">
+                            <i data-lucide="twitter" class="w-4 h-4 text-gray-300"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-serif text-lg font-medium text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#about" class="text-gray-400 hover:text-saffron-400 text-sm transition-colors">About Us</a></li>
+                        <li><a href="#traditions" class="text-gray-400 hover:text-saffron-400 text-sm transition-colors">Our Traditions</a></li>
+                        <li><a href="#events" class="text-gray-400 hover:text-saffron-400 text-sm transition-colors">Events</a></li>
+                        <li><a href="#gallery" class="text-gray-400 hover:text-saffron-400 text-sm transition-colors">Gallery</a></li>
+                        <li><a href="#teachings" class="text-gray-400 hover:text-saffron-400 text-sm transition-colors">Teachings</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h4 class="font-serif text-lg font-medium text-white mb-4">Resources</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#" class="text-gray-400 hover:text-saffron-400 text-sm transition-colors">Scripture Library</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-saffron-400 text-sm transition-colors">Audio Chantings</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-saffron-400 text-sm transition-colors">Video Discourses</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-saffron-400 text-sm transition-colors">Monthly Newsletter</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-saffron-400 text-sm transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Donation -->
+                <div>
+                    <h4 class="font-serif text-lg font-medium text-white mb-4">Support Us</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Your contributions help sustain our temple, educational programs, and community seva initiatives.</p>
+                    <a href="#" class="inline-block bg-saffron-600 hover:bg-saffron-700 text-white px-6 py-2.5 rounded-full text-sm font-medium transition-colors">
+                        Test Now
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bottom bar -->
+            <div class="border-t border-temple-800 pt-8 flex flex-col md:flex-row items-center justify-between">
+                <p class="text-gray-500 text-xs mb-4 md:mb-0">© 2025 Kumara Abhivamsa Trust. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-500 hover:text-saffron-400 text-xs transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-saffron-400 text-xs transition-colors">Terms of Service</a>
+                    <a href="#" class="text-gray-500 hover:text-saffron-400 text-xs transition-colors">Temple Rules</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast fixed bottom-6 right-6 bg-temple-900 text-white px-6 py-4 rounded-xl shadow-2xl z-50 flex items-center space-x-3 max-w-sm">
+        <i data-lucide="check-circle" class="w-5 h-5 text-green-400 flex-shrink-0"></i>
+        <span id="toast-message" class="text-sm"></span>
+    </div>
+
+    <!-- Back to top -->
+    <button id="back-to-top" class="fixed bottom-6 left-6 w-12 h-12 bg-saffron-600 hover:bg-saffron-700 text-white rounded-full shadow-lg flex items-center justify-center transition-all opacity-0 translate-y-4 z-40" aria-label="Back to top">
+        <i data-lucide="chevron-up" class="w-5 h-5"></i>
+    </button>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Navbar scroll behavior
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('back-to-top');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+
+            // Navbar background
+            if (currentScroll > 80) {
+                navbar.classList.add('bg-temple-900/95', 'backdrop-blur-md', 'shadow-lg');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-temple-900/95', 'backdrop-blur-md', 'shadow-lg');
+                navbar.classList.add('bg-transparent');
+            }
+
+            // Back to top button
+            if (currentScroll > 500) {
+                backToTop.classList.remove('opacity-0', 'translate-y-4');
+                backToTop.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                backToTop.classList.add('opacity-0', 'translate-y-4');
+                backToTop.classList.remove('opacity-100', 'translate-y-0');
+            }
+
+            lastScroll = currentScroll;
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        let menuOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuOpen = false;
+            });
+        });
+
+        // Toast function
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // Contact form
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('Your message has been sent successfully. We will respond within 24 hours.');
+            e.target.reset();
+        });
+
+        // Newsletter form
+        document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('You have been subscribed to our monthly newsletter. Welcome!');
+            e.target.reset();
+        });
+
+        // Scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(section);
+        });
+
+        // Don't hide the hero
+        document.getElementById('home').style.opacity = '1';
+        document.getElementById('home').style.transform = 'none';
+    </script>
+</body>
+</html>
