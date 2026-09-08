@@ -84,6 +84,23 @@
             height: 100%;
             border: 0;
         }
+
+        /* Audio track list scrollbar */
+        .audio-tracklist { scrollbar-width: thin; scrollbar-color: rgba(232, 146, 42, 0.35) transparent; }
+        .audio-tracklist::-webkit-scrollbar { width: 6px; }
+        .audio-tracklist::-webkit-scrollbar-thumb { background: rgba(232, 146, 42, 0.35); border-radius: 3px; }
+        .audio-tracklist::-webkit-scrollbar-track { background: transparent; }
+
+        /* Audio track equalizer */
+        .audio-eq { display: flex; align-items: flex-end; gap: 2px; width: 14px; height: 12px; }
+        .audio-eq span { width: 3px; height: 4px; border-radius: 1px; background: #C9701A; animation: eq-bounce 1s ease-in-out infinite; }
+        .audio-eq span:nth-child(2) { animation-delay: 0.2s; }
+        .audio-eq span:nth-child(3) { animation-delay: 0.4s; }
+        .audio-eq.paused span { animation-play-state: paused; }
+        @keyframes eq-bounce {
+            0%, 100% { height: 4px; }
+            50% { height: 12px; }
+        }
     </style>
 </head>
 <body class="bg-temple-900 text-gray-800">
@@ -263,6 +280,26 @@
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <!-- Audio Talks -->
+            <div class="mt-16">
+                <h3 class="font-serif text-2xl text-temple-800 mb-3 flex items-center">
+                    <i data-lucide="headphones" class="w-6 h-6 mr-2 text-saffron-500"></i>
+                    Audio Talks &amp; Teachings
+                </h3>
+                <p class="text-gray-500 text-sm leading-relaxed max-w-3xl mb-4">
+                    Freely offered recordings of Dhamma talks, retreats, chanting and guided meditation. Click a talk to listen — audio streams directly from the Internet Archive.
+                </p>
+                <a href="https://archive.org/details/@nanadhamma?and%5B%5D=subject%3A%22Sayadaw+U+Kumarabhivamsa%22" target="_blank" rel="noopener noreferrer" class="text-saffron-600 hover:text-saffron-700 font-medium text-sm inline-flex items-center space-x-1 transition-colors">
+                    <span>Listen to the full collection on Archive.org</span>
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+
+                <div id="audio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8"></div>
+                <noscript>
+                    <p class="text-sm text-gray-500 mt-4">Please enable JavaScript to browse the audio recordings, or visit the <a class="text-saffron-600 underline" href="https://archive.org/details/@nanadhamma?and%5B%5D=subject%3A%22Sayadaw+U+Kumarabhivamsa%22" target="_blank" rel="noopener noreferrer">collection on Archive.org</a>.</p>
+                </noscript>
             </div>
 
             <div class="mt-12 text-center">
@@ -640,6 +677,33 @@
         <i data-lucide="chevron-up" class="w-5 h-5"></i>
     </button>
 
+    <!-- Audio player bar -->
+    <div id="audio-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[min(92vw,26rem)]">
+        <div class="relative bg-temple-900/95 backdrop-blur-md text-white rounded-full shadow-2xl border border-white/10 flex items-center gap-3 px-2 py-2">
+            <div id="audio-bar-seek" class="absolute top-0 left-5 right-5 h-3 cursor-pointer">
+                <div class="w-full h-1 mt-1 bg-white/20 rounded-full overflow-hidden">
+                    <div id="audio-bar-progress" class="h-full bg-saffron-400 rounded-full" style="width:0%"></div>
+                </div>
+            </div>
+            <img id="audio-bar-thumb" src="" alt="" class="w-10 h-10 rounded-full object-cover flex-shrink-0">
+            <div class="flex-1 min-w-0 ml-1">
+                <p id="audio-bar-title" class="text-xs font-medium truncate">—</p>
+                <p id="audio-bar-sub" class="text-[10px] text-gray-300 truncate"></p>
+                <p id="audio-bar-time" class="text-[10px] text-saffron-300 mt-0.5">0:00 / 0:00</p>
+            </div>
+            <button id="audio-bar-toggle" class="w-9 h-9 rounded-full bg-saffron-600 hover:bg-saffron-700 flex items-center justify-center flex-shrink-0 transition-colors" aria-label="Play or pause">
+                <i data-lucide="play" id="audio-ico-play" class="w-4 h-4 ml-0.5"></i>
+                <i data-lucide="pause" id="audio-ico-pause" class="w-4 h-4 hidden"></i>
+            </button>
+            <button id="audio-bar-close" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center flex-shrink-0 transition-colors" aria-label="Close player">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+    <audio id="audio-el" preload="none"></audio>
+
+    <script src="./audio-data.js"></script>
+    <script src="./audio.js"></script>
     <script>
         // Initialize Lucide icons
         lucide.createIcons();

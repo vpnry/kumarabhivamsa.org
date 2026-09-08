@@ -1,0 +1,50 @@
+
+
+
+https://archive.org/details/sayadaw-u-kumarabhivamsa
+https://archive.org/details/Paritta-Chant
+https://archive.org/details/meditation-retreat_202608
+https://archive.org/details/UKMRBVS-Meditation-Guidance
+https://archive.org/details/UKMRBVS-vinayasangaha-atthakatha-20
+https://archive.org/details/UKMRBVS-vinaya-discussion
+https://archive.org/details/UKMRBVS-mahaparinibbana-sutta
+https://archive.org/details/ukmrbvs-the-buddha-and-his-great-disciples
+https://archive.org/details/ukmrbvs-Abhidhamma
+https://archive.org/details/ukmrbvs-ovada
+https://archive.org/details/ukmrbvs-dhammapada_20260823
+https://archive.org/details/ukmrbvs-DhammaTalk
+
+Deepseek Flash 4 (07.2026)
+
+Prompt 1
+=======
+
+Before making any code changes, thoroughly study this Next.js/React project so you have accurate context. Do NOT edit, refactor, or suggest changes yet — this pass is read-only exploration.
+
+
+Prompt 2
+========
+
+
+I deployed the static site to
+https://kumarabhivamsa.org
+
+
+Currently
+https://kumarabhivamsa.org/#dhamma-talks
+
+Only has video. I want to add audio section to this Dhamma Talks. The audio collection is from 
+
+https://archive.org/details/@nanadhamma?and%5B%5D=subject%3A%22Sayadaw+U+Kumarabhivamsa%22
+
+Try to add audio to the Dhamma Talks beautifully. Better with thumbnails artwork.
+
+
+Prompt 3
+========
+One note: the dataset was generated from the Archive.org API — if you add new recordings to the collection later, tell me and I'll regenerate  audio-data.js . Also remember to upload  audio.js  and  audio-data.js  alongside the other files when you deploy.
+
+Please write a python script to generate it. so that Later I can do myself▍
+
+
+
