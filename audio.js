@@ -10,10 +10,10 @@
     const DATA = window.AUDIO_DATA || [];
 
     const IA_BASE = 'https://archive.org/download/';
-    const IA_IMG = 'https://archive.org/services/img/';
+    const LOCAL_IMG = './images/audio/';
 
     // ───── Utilities ─────
-    const itemImg = (id) => IA_IMG + id;
+    const itemImg = (id) => LOCAL_IMG + id + '.jpg';
     const trackUrl = (id, f) => IA_BASE + id + '/' + encodeURIComponent(f);
     const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const pad = (n) => String(n).padStart(2, '0');
