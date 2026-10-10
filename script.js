@@ -183,26 +183,29 @@
     });
 
     // ───── Lazy loading enhancement for YouTube iframes ─────
+    // NOTE: index.html currently uses click-to-load facades instead of bare
+    // iframes, so this is a no-op there. Kept correct in case bare iframes
+    // return: single observer, src removed only when observer is available.
     function initLazyIframes() {
         var iframes = document.querySelectorAll('.video-wrapper iframe');
+        if (!iframes.length) return;
+        if (!('IntersectionObserver' in window)) return; // leave src intact
 
         var observer = new IntersectionObserver(
             function (entries) {
                 entries.forEach(function (entry) {
                     if (entry.isIntersecting) {
                         var iframe = entry.target;
-                        var src = iframe.getAttribute('src');
-                        if (src && !iframe.dataset.loaded) {
-                            // Force reload to start loading
-                            iframe.setAttribute('src', src);
-                            iframe.dataset.loaded = 'true';
+                        if (iframe.dataset.src) {
+                            iframe.setAttribute('src', iframe.dataset.src);
+                            delete iframe.dataset.src;
                         }
                         observer.unobserve(iframe);
                     }
                 });
             },
             {
-                rootMargin: '200px',
+                rootMargin: '300px',
             }
         );
 
@@ -213,29 +216,6 @@
                 iframe.dataset.src = src;
                 iframe.removeAttribute('src');
                 observer.observe(iframe);
-            }
-        });
-
-        // Restore src when observed
-        var lazyObserver = new IntersectionObserver(
-            function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        var iframe = entry.target;
-                        if (iframe.dataset.src) {
-                            iframe.setAttribute('src', iframe.dataset.src);
-                            delete iframe.dataset.src;
-                        }
-                        lazyObserver.unobserve(iframe);
-                    }
-                });
-            },
-            { rootMargin: '300px' }
-        );
-
-        iframes.forEach(function (iframe) {
-            if (iframe.dataset.src) {
-                lazyObserver.observe(iframe);
             }
         });
     }

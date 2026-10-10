@@ -70,11 +70,15 @@
             width: 100%;
         }
 
+        section[id] { scroll-margin-top: 72px; }
+        @media (min-width: 768px) { section[id] { scroll-margin-top: 88px; } }
+
         .video-wrapper {
             position: relative;
             padding-bottom: 56.25%;
             height: 0;
             overflow: hidden;
+            background: #1c100b;
         }
         .video-wrapper iframe {
             position: absolute;
@@ -84,6 +88,48 @@
             height: 100%;
             border: 0;
         }
+        /* Click-to-load YouTube facade: guarantees a visible thumbnail on
+           mobile (no dependency on iframe lazy-loading quirks) and avoids
+           loading 4 YouTube players up front. */
+        .yt-facade { padding-bottom: 56.25%; }
+        .yt-facade-btn {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            border: 0;
+            background: #1c100b;
+            cursor: pointer;
+            display: block;
+        }
+        .yt-facade-btn img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .yt-facade-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 68px;
+            height: 48px;
+            background: rgba(0, 0, 0, 0.75);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .yt-facade-btn:hover .yt-facade-play,
+        .yt-facade-btn:focus-visible .yt-facade-play {
+            background: #f00;
+            transform: translate(-50%, -50%) scale(1.06);
+        }
+        .yt-facade-btn:focus-visible { outline: 2px solid #C9701A; outline-offset: -2px; }
 
         /* Audio track list scrollbar */
         .audio-tracklist { scrollbar-width: thin; scrollbar-color: rgba(232, 146, 42, 0.35) transparent; }
@@ -235,8 +281,13 @@
                 </h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div class="bg-temple-50 rounded-2xl overflow-hidden shadow-sm border border-saffron-100 group">
-                        <div class="video-wrapper">
-                            <iframe src="https://www.youtube.com/embed/so0TnGm6Kdc" title="Mindfulness of Breathing - Basic Instructions" allowfullscreen loading="lazy"></iframe>
+                        <div class="video-wrapper yt-facade" data-yt-id="so0TnGm6Kdc" data-yt-title="Mindfulness of Breathing - Basic Instructions">
+                            <a href="https://www.youtube.com/watch?v=so0TnGm6Kdc" target="_blank" rel="noopener" class="yt-facade-btn" data-yt-btn aria-label="Play: Mindfulness of Breathing - Basic Instructions">
+                                <img src="https://i.ytimg.com/vi/so0TnGm6Kdc/hqdefault.jpg" alt="Mindfulness of Breathing - Basic Instructions" loading="lazy" decoding="async" width="480" height="360">
+                                <span class="yt-facade-play" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                                </span>
+                            </a>
                         </div>
                         <div class="p-6">
                             <h4 class="font-serif text-xl font-medium text-temple-900 mb-2 group-hover:text-saffron-700 transition-colors">1. Basic Instructions</h4>
@@ -244,8 +295,13 @@
                         </div>
                     </div>
                     <div class="bg-temple-50 rounded-2xl overflow-hidden shadow-sm border border-saffron-100 group">
-                        <div class="video-wrapper">
-                            <iframe src="https://www.youtube.com/embed/dHuYtz0zLUQ" title="Mindfulness of Breathing - Advanced & Jhāna Stages" allowfullscreen loading="lazy"></iframe>
+                        <div class="video-wrapper yt-facade" data-yt-id="dHuYtz0zLUQ" data-yt-title="Mindfulness of Breathing - Advanced & Jhāna Stages">
+                            <a href="https://www.youtube.com/watch?v=dHuYtz0zLUQ" target="_blank" rel="noopener" class="yt-facade-btn" data-yt-btn aria-label="Play: Mindfulness of Breathing - Advanced & Jhāna Stages">
+                                <img src="https://i.ytimg.com/vi/dHuYtz0zLUQ/hqdefault.jpg" alt="Mindfulness of Breathing - Advanced & Jhāna Stages" loading="lazy" decoding="async" width="480" height="360">
+                                <span class="yt-facade-play" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                                </span>
+                            </a>
                         </div>
                         <div class="p-6">
                             <h4 class="font-serif text-xl font-medium text-temple-900 mb-2 group-hover:text-saffron-700 transition-colors">2. Advanced & Jhāna Stages</h4>
@@ -262,8 +318,13 @@
                 </h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div class="bg-temple-50 rounded-2xl overflow-hidden shadow-sm border border-saffron-100 group">
-                        <div class="video-wrapper">
-                            <iframe src="https://www.youtube.com/embed/OnsG1BBsE-Q" title="Instruction to Samatha and Vipassanā" allowfullscreen loading="lazy"></iframe>
+                        <div class="video-wrapper yt-facade" data-yt-id="OnsG1BBsE-Q" data-yt-title="Instruction to Samatha and Vipassanā">
+                            <a href="https://www.youtube.com/watch?v=OnsG1BBsE-Q" target="_blank" rel="noopener" class="yt-facade-btn" data-yt-btn aria-label="Play: Instruction to Samatha and Vipassanā">
+                                <img src="https://i.ytimg.com/vi/OnsG1BBsE-Q/hqdefault.jpg" alt="Instruction to Samatha and Vipassanā" loading="lazy" decoding="async" width="480" height="360">
+                                <span class="yt-facade-play" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                                </span>
+                            </a>
                         </div>
                         <div class="p-6">
                             <h4 class="font-serif text-xl font-medium text-temple-900 mb-2 group-hover:text-saffron-700 transition-colors">3. Instruction to Samatha and Vipassanā</h4>
@@ -271,8 +332,13 @@
                         </div>
                     </div>
                     <div class="bg-temple-50 rounded-2xl overflow-hidden shadow-sm border border-saffron-100 group">
-                        <div class="video-wrapper">
-                            <iframe src="https://www.youtube.com/embed/ei_DSTDvOiw" title="Four Elements Meditation and Vipassanā" allowfullscreen loading="lazy"></iframe>
+                        <div class="video-wrapper yt-facade" data-yt-id="ei_DSTDvOiw" data-yt-title="Four Elements Meditation and Vipassanā">
+                            <a href="https://www.youtube.com/watch?v=ei_DSTDvOiw" target="_blank" rel="noopener" class="yt-facade-btn" data-yt-btn aria-label="Play: Four Elements Meditation and Vipassanā">
+                                <img src="https://i.ytimg.com/vi/ei_DSTDvOiw/hqdefault.jpg" alt="Four Elements Meditation and Vipassanā" loading="lazy" decoding="async" width="480" height="360">
+                                <span class="yt-facade-play" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                                </span>
+                            </a>
                         </div>
                         <div class="p-6">
                             <h4 class="font-serif text-xl font-medium text-temple-900 mb-2 group-hover:text-saffron-700 transition-colors">4. Four Elements Meditation and Vipassanā</h4>
@@ -759,28 +825,72 @@
             });
         });
 
-        // Scroll-triggered animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        // Observe sections
-        document.querySelectorAll('section:not(#home)').forEach(section => {
-            section.style.opacity = '0';
-            section.style.transform = 'translateY(20px)';
-            section.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
-            observer.observe(section);
+        // Click-to-load YouTube players (mobile-safe thumbnails)
+        document.querySelectorAll('.yt-facade').forEach(facade => {
+            const btn = facade.querySelector('[data-yt-btn]');
+            if (!btn) return;
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const id = facade.dataset.ytId;
+                const title = facade.dataset.ytTitle || 'YouTube video';
+                if (!id || facade.querySelector('iframe')) return;
+                const iframe = document.createElement('iframe');
+                iframe.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0';
+                iframe.title = title;
+                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+                iframe.allowFullscreen = true;
+                facade.innerHTML = '';
+                facade.appendChild(iframe);
+            }, { once: true });
         });
+
+        // Scroll-triggered animations
+        // Note: sections stay visible by default; JS only enhances with a
+        // reveal. If the observer API is missing or never fires (e.g. an
+        // anchor jump on mobile), content must never stay hidden.
+        const revealSections = document.querySelectorAll('section:not(#home)');
+        if (!('IntersectionObserver' in window)) {
+            // No observer: leave everything visible.
+        } else {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe sections
+            revealSections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(section);
+            });
+
+            // Safety net: never leave a section invisible. If a section is
+            // still hidden after 3s (observer never fired), reveal it.
+            setTimeout(() => {
+                revealSections.forEach(section => {
+                    if (section.style.opacity === '0') {
+                        const rect = section.getBoundingClientRect();
+                        const inView = rect.top < window.innerHeight && rect.bottom > 0;
+                        if (inView || section.id === 'dhamma-talks') {
+                            section.style.opacity = '1';
+                            section.style.transform = 'translateY(0)';
+                            observer.unobserve(section);
+                        }
+                    }
+                });
+            }, 3000);
+        }
 
     </script>
 </body>
