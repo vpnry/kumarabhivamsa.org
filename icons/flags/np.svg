@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40">
+<path d="M6,2 L34,18 L19,18 L40,38 L6,38 Z" fill="#DC143C" stroke="#003893" stroke-width="2.5" stroke-linejoin="round"/>
+<!-- Moon in upper pennant -->
+<circle cx="15" cy="13" r="3.5" fill="#FFFFFF"/>
+<circle cx="15" cy="11.8" r="2.8" fill="#DC143C"/>
+<!-- Sun in lower pennant -->
+<circle cx="17" cy="27" r="3.5" fill="#FFFFFF"/>
+</svg>

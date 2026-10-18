@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40">
+<rect width="60" height="13.33" fill="#FF9933"/>
+<rect y="13.33" width="60" height="13.34" fill="#FFFFFF"/>
+<rect y="26.67" width="60" height="13.33" fill="#138808"/>
+<circle cx="30" cy="20" r="5" fill="none" stroke="#000080" stroke-width="0.8"/>
+<circle cx="30" cy="20" r="1.2" fill="#000080"/>
+<!-- 24 spokes -->
+<g stroke="#000080" stroke-width="0.4">
+<line x1="30" y1="15" x2="30" y2="25"/>
+<line x1="25" y1="20" x2="35" y2="20"/>
+<line x1="26.5" y1="16.5" x2="33.5" y2="23.5"/>
+<line x1="26.5" y1="23.5" x2="33.5" y2="16.5"/>
+<line x1="25.2" y1="18" x2="34.8" y2="22"/>
+<line x1="25.2" y1="22" x2="34.8" y2="18"/>
+<line x1="28" y1="15.2" x2="32" y2="24.8"/>
+<line x1="32" y1="15.2" x2="28" y2="24.8"/>
+</g>
+</svg>

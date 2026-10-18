@@ -66,13 +66,32 @@
         head.setAttribute('role', 'button');
         head.setAttribute('tabindex', '0');
         head.setAttribute('aria-expanded', 'false');
+        const TRACK_WORDS = {
+            en: 'tracks', zh: '首', vi: 'bài', de: 'Titel', my: 'ပုဒ်', th: 'แทร็ก',
+            si: 'දේශනා', ru: 'аудио', km: 'បទ', ne: 'अडियो', lo: 'ແທຣັກ', fr: 'pistes',
+            id: 'rekaman', ko: '트랙', ja: 'トラック', hi: 'ऑडियो', pt: 'faixas',
+            es: 'pistas', bn: 'ট্র্যাক', ta: 'பதிவுகள்'
+        };
+        const LISTEN_WORDS = {
+            en: 'Listen on Archive.org', zh: '在 Archive.org 收听', vi: 'Nghe trên Archive.org',
+            de: 'Auf Archive.org anhören', my: 'Archive.org တွင် နားဆင်ရန်', th: 'ฟังบน Archive.org',
+            si: 'Archive.org හි ශ්‍රවණය කරන්න', ru: 'Слушать на Archive.org', km: 'ស្ដាប់លើ Archive.org',
+            ne: 'Archive.org मा सुन्नुहोस्', lo: 'ຟັງໃນ Archive.org', fr: 'Écouter sur Archive.org',
+            id: 'Dengarkan di Archive.org', ko: 'Archive.org에서 듣기', ja: 'Archive.org で聴く',
+            hi: 'Archive.org पर सुनें', pt: 'Ouvir no Archive.org', es: 'Escuchar en Archive.org',
+            bn: 'Archive.org-এ শুনুন', ta: 'Archive.org-இல் கேட்க'
+        };
+        const docLang = document.documentElement.lang || 'en';
+        const trWord = TRACK_WORDS[docLang] || 'tracks';
+        const listenText = LISTEN_WORDS[docLang] || 'Listen on Archive.org';
+
         head.innerHTML =
             '<div class="relative aspect-square overflow-hidden">' +
                 '<img src="' + itemImg(it.id) + '" alt="' + esc(it.title) + '" loading="lazy"' +
                     ' class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">' +
                 '<div class="absolute inset-0 bg-gradient-to-t from-temple-900/70 via-temple-900/10 to-transparent"></div>' +
                 '<span class="absolute top-3 left-3 bg-temple-900/75 backdrop-blur-sm text-white text-xs px-2.5 py-1 rounded-full flex items-center space-x-1.5">' +
-                    '<i data-lucide="headphones" class="w-3.5 h-3.5"></i><span>' + it.n + ' tracks · ' + fmtTotal(it.total) + '</span>' +
+                    '<i data-lucide="headphones" class="w-3.5 h-3.5"></i><span>' + it.n + ' ' + trWord + ' · ' + fmtTotal(it.total) + '</span>' +
                 '</span>' +
                 '<span class="audio-play-all absolute bottom-3 right-3 w-11 h-11 rounded-full bg-saffron-600 hover:bg-saffron-700 text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">' +
                     '<i data-lucide="play" class="w-5 h-5 ml-0.5"></i>' +
@@ -126,7 +145,7 @@
         footer.target = '_blank';
         footer.rel = 'noopener noreferrer';
         footer.className = 'mt-auto flex items-center justify-center space-x-1.5 text-saffron-600 hover:text-saffron-700 text-xs font-medium py-3 border-t border-saffron-100';
-        footer.innerHTML = '<span>Listen on Archive.org</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i>';
+        footer.innerHTML = '<span>' + esc(listenText) + '</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i>';
 
         card.appendChild(head);
         card.appendChild(list);
