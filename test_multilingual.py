@@ -184,6 +184,82 @@ def test_audio_and_menu_scripts():
     assert "!localStorage.getItem(STORAGE_KEY)" in ljs, "lang-menu.js must not overwrite existing preference on landing"
     print("audio.js and lang-menu.js verify completely.")
 
+def test_cloudflare_redirects_and_404():
+    print("--- Test 9: Verifying Cloudflare Pages _redirects, posts/biography, and 404.html ---")
+    redirects_path = os.path.join(BASE_DIR, "_redirects")
+    assert os.path.exists(redirects_path), "_redirects file missing"
+    with open(redirects_path, "r", encoding="utf-8") as f:
+        r_content = f.read()
+    assert "/posts/biography/   /#biography   301" in r_content
+    assert "/posts/biography    /#biography   301" in r_content
+    assert "/posts/*            /#biography   301" in r_content
+
+    # Check posts/biography/index.html
+    bio_path = os.path.join(BASE_DIR, "posts", "biography", "index.html")
+    assert os.path.exists(bio_path), "posts/biography/index.html missing"
+    with open(bio_path, "r", encoding="utf-8") as f:
+        b_content = f.read()
+    assert 'rel="stylesheet"' not in b_content, "posts/biography/index.html must not link external stylesheets"
+    assert '<meta http-equiv="refresh" content="0; url=/#biography">' in b_content
+    assert '<link rel="canonical" href="https://kumarabhivamsa.org/#biography">' in b_content
+    assert '<meta name="robots" content="noindex, follow">' in b_content
+    assert 'localStorage.getItem(\'preferred_lang\')' in b_content
+
+    # Check posts/index.html
+    posts_path = os.path.join(BASE_DIR, "posts", "index.html")
+    assert os.path.exists(posts_path), "posts/index.html missing"
+
+    # Check 404.html
+    not_found_path = os.path.join(BASE_DIR, "404.html")
+    assert os.path.exists(not_found_path), "404.html missing"
+    with open(not_found_path, "r", encoding="utf-8") as f:
+        nf_content = f.read()
+    assert 'rel="stylesheet"' not in nf_content, "404.html must not link external stylesheets"
+    assert "biography" in nf_content
+    assert "dhamma-talks" in nf_content
+    assert "ebooks" in nf_content
+    assert "window.location.replace" in nf_content
+    print("Cloudflare Pages _redirects, posts/biography/index.html, and 404.html are fully verified.")
+
+def test_sitemap_and_robots():
+    print("--- Test 10: Verifying Google-friendly sitemap.xml and robots.txt ---")
+    import xml.etree.ElementTree as ET
+    sitemap_path = os.path.join(BASE_DIR, "sitemap.xml")
+    assert os.path.exists(sitemap_path), "sitemap.xml missing"
+
+    # Validate XML parsing
+    tree = ET.parse(sitemap_path)
+    root = tree.getroot()
+    assert "urlset" in root.tag, f"Root tag should be urlset, got {root.tag}"
+
+    urls = root.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url")
+    assert len(urls) == 21, f"Expected 21 URLs in sitemap, got {len(urls)}"
+
+    locs = [u.find("{http://www.sitemaps.org/schemas/sitemap/0.9}loc").text for u in urls]
+    assert "https://kumarabhivamsa.org/" in locs
+    assert "https://kumarabhivamsa.org/my_index.html" in locs
+    assert "https://kumarabhivamsa.org/zh_index.html" in locs
+    assert "https://kumarabhivamsa.org/en_index.html" in locs
+
+    # Verify xhtml:link alternates in each URL
+    for u in urls:
+        links = u.findall("{http://www.w3.org/1999/xhtml}link")
+        assert len(links) == 21, f"Expected 21 alternate links per URL, got {len(links)}"
+        hreflangs = [l.attrib.get("hreflang") for l in links]
+        assert "x-default" in hreflangs
+        assert "en" in hreflangs
+        assert "my" in hreflangs
+
+    # Validate robots.txt
+    robots_path = os.path.join(BASE_DIR, "robots.txt")
+    assert os.path.exists(robots_path), "robots.txt missing"
+    with open(robots_path, "r", encoding="utf-8") as f:
+        r_content = f.read()
+    assert "User-agent: *" in r_content
+    assert "Allow: /" in r_content
+    assert "Sitemap: https://kumarabhivamsa.org/sitemap.xml" in r_content
+    print("sitemap.xml and robots.txt are fully valid and Google-compliant.")
+
 if __name__ == "__main__":
     test_files_exist()
     test_flags_exist()
@@ -193,4 +269,6 @@ if __name__ == "__main__":
     test_no_unescaped_entities_or_placeholders()
     test_localization_completeness()
     test_audio_and_menu_scripts()
+    test_cloudflare_redirects_and_404()
+    test_sitemap_and_robots()
     print("\n>>> ALL TESTS PASSED! <<<")

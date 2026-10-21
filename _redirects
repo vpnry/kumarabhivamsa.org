@@ -1,0 +1,10 @@
+# Cloudflare Pages Redirects
+# Legacy biography redirects (301 Permanent for SEO & Google re-indexing)
+/posts/biography/   /#biography   301
+/posts/biography    /#biography   301
+/posts/biography/*  /#biography   301
+
+# Legacy posts directory fallback
+/posts/             /#biography   301
+/posts              /#biography   301
+/posts/*            /#biography   301

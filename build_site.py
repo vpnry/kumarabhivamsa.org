@@ -5,6 +5,7 @@ Generates multilingual versions of the website for 20 languages.
 """
 
 import os
+import datetime
 from translations_data_1 import LANG_1
 from translations_data_2 import LANG_2
 from translations_data_3 import LANG_3
@@ -226,7 +227,8 @@ def render_page(lang_code, is_root=False):
                 };
                 if (savedLang && routes[savedLang]) {
                     if (!document.referrer || document.referrer.indexOf(routes[savedLang]) === -1) {
-                        window.location.replace(routes[savedLang]);
+                        var target = routes[savedLang] + (window.location.search || '') + (window.location.hash || '');
+                        window.location.replace(target);
                     }
                 }
             } catch (e) {}
@@ -1231,7 +1233,390 @@ def main():
         f.write(en_content)
     print(f"  [OK] Generated en_index.html (English alias) - {len(en_content)} bytes")
 
-    print("\nAll language HTML files generated successfully.")
+    # Generate static hosting redirects and 404 page for Cloudflare Pages
+    print("\nGenerating static hosting redirects and 404...")
+    generate_redirect_pages(base_dir)
+
+    # Generate Google-friendly multilingual sitemap.xml and robots.txt
+    print("\nGenerating Google-friendly sitemap.xml and robots.txt...")
+    generate_sitemap_and_robots(base_dir)
+
+    print("\nAll language HTML, redirects, sitemap, and robots files generated successfully.")
+
+
+def generate_redirect_pages(base_dir):
+    """
+    Generate static hosting redirect files for Cloudflare Pages and legacy URLs:
+    - _redirects (Cloudflare Pages edge 301 redirects)
+    - posts/biography/index.html (and posts/index.html)
+    - 404.html (Cloudflare Pages fallback with inline styles & smart recovery)
+    """
+    # 1. Cloudflare Pages _redirects file
+    redirects_content = """# Cloudflare Pages Redirects
+# Legacy biography redirects (301 Permanent for SEO & Google re-indexing)
+/posts/biography/   /#biography   301
+/posts/biography    /#biography   301
+/posts/biography/*  /#biography   301
+
+# Legacy posts directory fallback
+/posts/             /#biography   301
+/posts              /#biography   301
+/posts/*            /#biography   301
+"""
+    redirects_path = os.path.join(base_dir, "_redirects")
+    with open(redirects_path, "w", encoding="utf-8") as f:
+        f.write(redirects_content)
+    print(f"  [OK] Generated _redirects - {len(redirects_content)} bytes")
+
+    # 2. Physical posts/biography/index.html and posts/index.html
+    posts_dir = os.path.join(base_dir, "posts")
+    posts_bio_dir = os.path.join(posts_dir, "biography")
+    os.makedirs(posts_bio_dir, exist_ok=True)
+
+    bio_redirect_html = """<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting to Sayadaw U Kum\u0101r\u0101bhiva\u1e43sa\u2019s Biography...</title>
+    <meta name="description" content="Official website of Venerable Sayadaw U Kum\u0101r\u0101bhiva\u1e43sa - Biography & Dhamma teachings.">
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#513229">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>\u2638\ufe0f</text></svg>">
+    <link rel="canonical" href="https://kumarabhivamsa.org/#biography">
+    <meta http-equiv="refresh" content="0; url=/#biography">
+    <script>
+        (function () {
+            try {
+                var routes = {
+                    'zh': '/zh_index.html#biography',
+                    'vi': '/vi_index.html#biography',
+                    'de': '/de_index.html#biography',
+                    'my': '/my_index.html#biography',
+                    'th': '/th_index.html#biography',
+                    'si': '/si_index.html#biography',
+                    'ru': '/ru_index.html#biography',
+                    'km': '/km_index.html#biography',
+                    'ne': '/ne_index.html#biography',
+                    'lo': '/lo_index.html#biography',
+                    'fr': '/fr_index.html#biography',
+                    'id': '/id_index.html#biography',
+                    'ko': '/ko_index.html#biography',
+                    'ja': '/ja_index.html#biography',
+                    'hi': '/hi_index.html#biography',
+                    'pt': '/pt_index.html#biography',
+                    'es': '/es_index.html#biography',
+                    'bn': '/bn_index.html#biography',
+                    'ta': '/ta_index.html#biography'
+                };
+                var lang = localStorage.getItem('preferred_lang');
+                var target = (lang && routes[lang]) ? routes[lang] : '/#biography';
+                window.location.replace(target);
+            } catch (e) {
+                window.location.replace('/#biography');
+            }
+        })();
+    </script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #2b1711 0%, #150b07 100%);
+            color: #f7f3ee;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .card {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(232, 146, 42, 0.35);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+        h1 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #ffffff;
+        }
+        p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 1.5rem;
+        }
+        a.btn {
+            display: inline-block;
+            background: #c9701a;
+            color: #ffffff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: background 0.2s ease;
+        }
+        a.btn:hover { background: #e8922a; }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <div class="icon" aria-hidden="true">\u2638\ufe0f</div>
+        <h1>Redirecting to Sayadaw\u2019s Biography...</h1>
+        <p>The biography page has moved to our updated official website. If you are not redirected automatically, please click below:</p>
+        <a class="btn" href="/#biography">Proceed to Biography</a>
+    </main>
+</body>
+</html>
+"""
+    with open(os.path.join(posts_bio_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(bio_redirect_html)
+    with open(os.path.join(posts_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(bio_redirect_html)
+    print(f"  [OK] Generated posts/biography/index.html & posts/index.html")
+
+    # 3. Custom 404.html for Cloudflare Pages (100% self-contained inline CSS & smart recovery)
+    not_found_content = """<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found - Sayadaw U Kum\u0101r\u0101bhiva\u1e43sa</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#513229">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>\u2638\ufe0f</text></svg>">
+    <script>
+        (function () {
+            try {
+                var pathname = (window.location.pathname || '').toLowerCase();
+                var routes = {
+                    'zh': 'zh_index.html',
+                    'vi': 'vi_index.html',
+                    'de': 'de_index.html',
+                    'my': 'my_index.html',
+                    'th': 'th_index.html',
+                    'si': 'si_index.html',
+                    'ru': 'ru_index.html',
+                    'km': 'km_index.html',
+                    'ne': 'ne_index.html',
+                    'lo': 'lo_index.html',
+                    'fr': 'fr_index.html',
+                    'id': 'id_index.html',
+                    'ko': 'ko_index.html',
+                    'ja': 'ja_index.html',
+                    'hi': 'hi_index.html',
+                    'pt': 'pt_index.html',
+                    'es': 'es_index.html',
+                    'bn': 'bn_index.html',
+                    'ta': 'ta_index.html'
+                };
+                var lang = localStorage.getItem('preferred_lang');
+                var baseFile = (lang && routes[lang]) ? routes[lang] : 'index.html';
+
+                // Smart path recovery for old URLs
+                if (pathname.indexOf('biography') !== -1 || pathname.indexOf('bio') !== -1 || pathname.indexOf('posts') !== -1) {
+                    window.location.replace('/' + baseFile + '#biography');
+                    return;
+                }
+                if (pathname.indexOf('dhamma') !== -1 || pathname.indexOf('talk') !== -1) {
+                    window.location.replace('/' + baseFile + '#dhamma-talks');
+                    return;
+                }
+                if (pathname.indexOf('presentation') !== -1) {
+                    window.location.replace('/' + baseFile + '#presentations');
+                    return;
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #2b1711 0%, #150b07 100%);
+            color: #f7f3ee;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .card {
+            max-width: 540px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(232, 146, 42, 0.35);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 0.75rem;
+            display: inline-block;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #e8922a;
+            border: 1px solid rgba(232, 146, 42, 0.4);
+            border-radius: 9999px;
+            padding: 0.2rem 0.75rem;
+            margin-bottom: 1rem;
+        }
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #ffffff;
+        }
+        p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 1.5rem;
+        }
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            justify-content: center;
+        }
+        a.btn {
+            display: inline-block;
+            background: #c9701a;
+            color: #ffffff;
+            padding: 0.65rem 1.25rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: background 0.2s ease;
+        }
+        a.btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        a.btn:hover { background: #e8922a; }
+        a.btn-secondary:hover { background: rgba(255, 255, 255, 0.15); }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <div class="icon" aria-hidden="true">\u2638\ufe0f</div>
+        <div class="badge">404 &bull; Not Found</div>
+        <h1>Page Not Found</h1>
+        <p>The page you are looking for may have moved. You can find Sayadaw U Kum\u0101r\u0101bhiva\u1e43sa\u2019s biography and teachings using the links below:</p>
+        <div class="nav-buttons">
+            <a class="btn" href="/#biography">Sayadaw's Biography</a>
+            <a class="btn btn-secondary" href="/#dhamma-talks">Dhamma Talks</a>
+            <a class="btn btn-secondary" href="/#ebooks">eBooks</a>
+            <a class="btn btn-secondary" href="/">Home</a>
+        </div>
+    </main>
+</body>
+</html>
+"""
+    with open(os.path.join(base_dir, "404.html"), "w", encoding="utf-8") as f:
+        f.write(not_found_content)
+    print(f"  [OK] Generated 404.html - {len(not_found_content)} bytes")
+
+
+def generate_sitemap_and_robots(base_dir):
+    """
+    Generate Google-friendly multilingual sitemap.xml and robots.txt.
+    Follows Google Search Central official guidelines:
+    - Namespace xmlns:xhtml="http://www.w3.org/1999/xhtml"
+    - Bidirectional xhtml:link rel="alternate" hreflang="..." annotations
+    - x-default fallback pointing to root
+    - Priority and changefreq metadata
+    """
+    today = datetime.date.today().isoformat()
+    base_url = "https://kumarabhivamsa.org"
+
+    # Pre-build list of all alternate links for each URL
+    alternate_links = []
+    # x-default
+    alternate_links.append(f'        <xhtml:link rel="alternate" hreflang="x-default" href="{base_url}/"/>')
+    # each language
+    for l in LANGUAGES:
+        if l["code"] == "en":
+            alternate_links.append(f'        <xhtml:link rel="alternate" hreflang="en" href="{base_url}/"/>')
+        else:
+            alternate_links.append(f'        <xhtml:link rel="alternate" hreflang="{l["code"]}" href="{base_url}/{l["file"]}"/>')
+    alternate_links_str = "\n".join(alternate_links)
+
+    urls = []
+
+    # 1. Root page (English default)
+    urls.append(f"""    <url>
+        <loc>{base_url}/</loc>
+{alternate_links_str}
+        <lastmod>{today}</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+    </url>""")
+
+    # 2. English alias page (en_index.html)
+    urls.append(f"""    <url>
+        <loc>{base_url}/en_index.html</loc>
+{alternate_links_str}
+        <lastmod>{today}</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>""")
+
+    # 3. All language pages
+    for l in LANGUAGES:
+        if l["code"] == "en":
+            continue
+        urls.append(f"""    <url>
+        <loc>{base_url}/{l['file']}</loc>
+{alternate_links_str}
+        <lastmod>{today}</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>""")
+
+    urlset_body = "\n".join(urls)
+
+    sitemap_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{urlset_body}
+</urlset>
+"""
+
+    sitemap_path = os.path.join(base_dir, "sitemap.xml")
+    with open(sitemap_path, "w", encoding="utf-8") as f:
+        f.write(sitemap_xml)
+    print(f"  [OK] Generated sitemap.xml - {len(sitemap_xml)} bytes ({len(urls)} URLs with complete multilingual alternates)")
+
+    # robots.txt
+    robots_content = f"""User-agent: *
+Allow: /
+
+Sitemap: {base_url}/sitemap.xml
+"""
+    robots_path = os.path.join(base_dir, "robots.txt")
+    with open(robots_path, "w", encoding="utf-8") as f:
+        f.write(robots_content)
+    print(f"  [OK] Generated robots.txt - {len(robots_content)} bytes")
+
 
 if __name__ == "__main__":
     main()

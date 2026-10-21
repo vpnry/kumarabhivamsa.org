@@ -60,7 +60,8 @@
                 };
                 if (savedLang && routes[savedLang]) {
                     if (!document.referrer || document.referrer.indexOf(routes[savedLang]) === -1) {
-                        window.location.replace(routes[savedLang]);
+                        var target = routes[savedLang] + (window.location.search || '') + (window.location.hash || '');
+                        window.location.replace(target);
                     }
                 }
             } catch (e) {}
