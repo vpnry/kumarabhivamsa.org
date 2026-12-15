@@ -253,7 +253,6 @@ def render_page(lang_code, is_root=False):
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     {font_link_html}
-    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         body {{
             font-family: {font_cfg["body_font"]};
@@ -1085,12 +1084,15 @@ def render_page(lang_code, is_root=False):
     </div>
     <audio id="audio-el" preload="none"></audio>
 
+    <script src="./lucide.min.js"></script>
     <script src="./audio-data.js"></script>
     <script src="./audio.js"></script>
     <script src="./lang-menu.js"></script>
     <script>
         // Initialize Lucide icons
-        lucide.createIcons();
+        if (window.lucide && window.lucide.createIcons) {{
+            lucide.createIcons();
+        }}
 
         // Navbar scroll behavior
         const navbar = document.getElementById('navbar');
@@ -1213,7 +1215,7 @@ def render_page(lang_code, is_root=False):
     return html
 
 def main():
-    base_dir = "/home/administrator/kumarabhivamsa.org"
+    base_dir = os.path.dirname(os.path.abspath(__file__))
     print(f"Building pages for {len(LANGUAGES)} languages...")
     
     for l in LANGUAGES:
@@ -1233,8 +1235,8 @@ def main():
         f.write(en_content)
     print(f"  [OK] Generated en_index.html (English alias) - {len(en_content)} bytes")
 
-    # Generate static hosting redirects and 404 page for Cloudflare Pages
-    print("\nGenerating static hosting redirects and 404...")
+    # Generate GitHub Pages hosting files, redirects, and 404 page
+    print("\nGenerating GitHub Pages files, redirects, and 404...")
     generate_redirect_pages(base_dir)
 
     # Generate Google-friendly multilingual sitemap.xml and robots.txt
@@ -1246,74 +1248,65 @@ def main():
 
 def generate_redirect_pages(base_dir):
     """
-    Generate static hosting redirect files for Cloudflare Pages and legacy URLs:
-    - _redirects (Cloudflare Pages edge 301 redirects)
-    - posts/biography/index.html (and posts/index.html)
-    - 404.html (Cloudflare Pages fallback with inline styles & smart recovery)
+    Generate GitHub Pages hosting files and legacy URL redirects:
+    - CNAME (custom domain for GitHub Pages)
+    - .nojekyll (skip Jekyll processing)
+    - Physical redirect pages under posts/ (biography, dhammatalks, ebooks, index)
+    - 404.html (GitHub Pages fallback with inline styles & smart recovery)
     """
-    # 1. Cloudflare Pages _redirects file
-    redirects_content = """# Cloudflare Pages Redirects
-# Legacy biography redirects (301 Permanent for SEO & Google re-indexing)
-/posts/biography/   /#biography   301
-/posts/biography    /#biography   301
-/posts/biography/*  /#biography   301
+    # 1. GitHub Pages CNAME and .nojekyll
+    cname_path = os.path.join(base_dir, "CNAME")
+    with open(cname_path, "w", encoding="utf-8") as f:
+        f.write("kumarabhivamsa.org\n")
+    print(f"  [OK] Generated CNAME")
 
-# Legacy posts directory fallback
-/posts/             /#biography   301
-/posts              /#biography   301
-/posts/*            /#biography   301
-"""
-    redirects_path = os.path.join(base_dir, "_redirects")
-    with open(redirects_path, "w", encoding="utf-8") as f:
-        f.write(redirects_content)
-    print(f"  [OK] Generated _redirects - {len(redirects_content)} bytes")
+    nojekyll_path = os.path.join(base_dir, ".nojekyll")
+    with open(nojekyll_path, "w", encoding="utf-8") as f:
+        f.write("")
+    print(f"  [OK] Generated .nojekyll")
 
-    # 2. Physical posts/biography/index.html and posts/index.html
-    posts_dir = os.path.join(base_dir, "posts")
-    posts_bio_dir = os.path.join(posts_dir, "biography")
-    os.makedirs(posts_bio_dir, exist_ok=True)
-
-    bio_redirect_html = """<!DOCTYPE html>
+    # 2. Physical redirect pages under posts/
+    redirect_template = """<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redirecting to Sayadaw U Kum\u0101r\u0101bhiva\u1e43sa\u2019s Biography...</title>
+    <title>__TITLE__</title>
     <meta name="description" content="Official website of Venerable Sayadaw U Kum\u0101r\u0101bhiva\u1e43sa - Biography & Dhamma teachings.">
     <meta name="robots" content="noindex, follow">
     <meta name="theme-color" content="#513229">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>\u2638\ufe0f</text></svg>">
-    <link rel="canonical" href="https://kumarabhivamsa.org/#biography">
-    <meta http-equiv="refresh" content="0; url=/#biography">
+    <link rel="canonical" href="https://kumarabhivamsa.org/#__ANCHOR__">
+    <meta http-equiv="refresh" content="0; url=/#__ANCHOR__">
     <script>
         (function () {
             try {
                 var routes = {
-                    'zh': '/zh_index.html#biography',
-                    'vi': '/vi_index.html#biography',
-                    'de': '/de_index.html#biography',
-                    'my': '/my_index.html#biography',
-                    'th': '/th_index.html#biography',
-                    'si': '/si_index.html#biography',
-                    'ru': '/ru_index.html#biography',
-                    'km': '/km_index.html#biography',
-                    'ne': '/ne_index.html#biography',
-                    'lo': '/lo_index.html#biography',
-                    'fr': '/fr_index.html#biography',
-                    'id': '/id_index.html#biography',
-                    'ko': '/ko_index.html#biography',
-                    'ja': '/ja_index.html#biography',
-                    'hi': '/hi_index.html#biography',
-                    'pt': '/pt_index.html#biography',
-                    'es': '/es_index.html#biography',
-                    'bn': '/bn_index.html#biography',
-                    'ta': '/ta_index.html#biography'
+                    'zh': '/zh_index.html#__ANCHOR__',
+                    'vi': '/vi_index.html#__ANCHOR__',
+                    'de': '/de_index.html#__ANCHOR__',
+                    'my': '/my_index.html#__ANCHOR__',
+                    'th': '/th_index.html#__ANCHOR__',
+                    'si': '/si_index.html#__ANCHOR__',
+                    'ru': '/ru_index.html#__ANCHOR__',
+                    'km': '/km_index.html#__ANCHOR__',
+                    'ne': '/ne_index.html#__ANCHOR__',
+                    'lo': '/lo_index.html#__ANCHOR__',
+                    'fr': '/fr_index.html#__ANCHOR__',
+                    'id': '/id_index.html#__ANCHOR__',
+                    'ko': '/ko_index.html#__ANCHOR__',
+                    'ja': '/ja_index.html#__ANCHOR__',
+                    'hi': '/hi_index.html#__ANCHOR__',
+                    'pt': '/pt_index.html#__ANCHOR__',
+                    'es': '/es_index.html#__ANCHOR__',
+                    'bn': '/bn_index.html#__ANCHOR__',
+                    'ta': '/ta_index.html#__ANCHOR__'
                 };
                 var lang = localStorage.getItem('preferred_lang');
-                var target = (lang && routes[lang]) ? routes[lang] : '/#biography';
+                var target = (lang && routes[lang]) ? routes[lang] : '/#__ANCHOR__';
                 window.location.replace(target);
             } catch (e) {
-                window.location.replace('/#biography');
+                window.location.replace('/#__ANCHOR__');
             }
         })();
     </script>
@@ -1373,20 +1366,60 @@ def generate_redirect_pages(base_dir):
 <body>
     <main class="card">
         <div class="icon" aria-hidden="true">\u2638\ufe0f</div>
-        <h1>Redirecting to Sayadaw\u2019s Biography...</h1>
-        <p>The biography page has moved to our updated official website. If you are not redirected automatically, please click below:</p>
-        <a class="btn" href="/#biography">Proceed to Biography</a>
+        <h1>__HEADING__</h1>
+        <p>__MESSAGE__</p>
+        <a class="btn" href="/#__ANCHOR__">__BUTTON_LABEL__</a>
     </main>
 </body>
 </html>
 """
-    with open(os.path.join(posts_bio_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(bio_redirect_html)
-    with open(os.path.join(posts_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(bio_redirect_html)
-    print(f"  [OK] Generated posts/biography/index.html & posts/index.html")
 
-    # 3. Custom 404.html for Cloudflare Pages (100% self-contained inline CSS & smart recovery)
+    def make_redirect_html(title, heading, message, button_label, anchor):
+        return (
+            redirect_template
+            .replace("__TITLE__", title)
+            .replace("__HEADING__", heading)
+            .replace("__MESSAGE__", message)
+            .replace("__BUTTON_LABEL__", button_label)
+            .replace("__ANCHOR__", anchor)
+        )
+
+    bio_redirect_html = make_redirect_html(
+        title="Redirecting to Sayadaw U Kum\u0101r\u0101bhiva\u1e43sa\u2019s Biography...",
+        heading="Redirecting to Sayadaw\u2019s Biography...",
+        message="The biography page has moved to our updated official website. If you are not redirected automatically, please click below:",
+        button_label="Proceed to Biography",
+        anchor="biography",
+    )
+    dhamma_redirect_html = make_redirect_html(
+        title="Redirecting to Sayadaw U Kum\u0101r\u0101bhiva\u1e43sa\u2019s Dhamma Talks...",
+        heading="Redirecting to Dhamma Talks...",
+        message="The Dhamma Talks page has moved to our updated official website. If you are not redirected automatically, please click below:",
+        button_label="Proceed to Dhamma Talks",
+        anchor="dhamma-talks",
+    )
+    ebooks_redirect_html = make_redirect_html(
+        title="Redirecting to Sayadaw U Kum\u0101r\u0101bhiva\u1e43sa\u2019s eBooks...",
+        heading="Redirecting to eBooks...",
+        message="The eBooks page has moved to our updated official website. If you are not redirected automatically, please click below:",
+        button_label="Proceed to eBooks",
+        anchor="ebooks",
+    )
+
+    posts_dir = os.path.join(base_dir, "posts")
+    redirect_targets = [
+        (os.path.join(posts_dir, "biography"), bio_redirect_html),
+        (posts_dir, bio_redirect_html),
+        (os.path.join(posts_dir, "dhammatalks"), dhamma_redirect_html),
+        (os.path.join(posts_dir, "ebooks"), ebooks_redirect_html),
+    ]
+    for target_dir, html_content in redirect_targets:
+        os.makedirs(target_dir, exist_ok=True)
+        with open(os.path.join(target_dir, "index.html"), "w", encoding="utf-8") as f:
+            f.write(html_content)
+    print("  [OK] Generated posts/biography, posts/dhammatalks, posts/ebooks & posts/index.html")
+
+    # 3. Custom 404.html for GitHub Pages (100% self-contained inline CSS & smart recovery)
     not_found_content = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1422,19 +1455,23 @@ def generate_redirect_pages(base_dir):
                     'ta': 'ta_index.html'
                 };
                 var lang = localStorage.getItem('preferred_lang');
-                var baseFile = (lang && routes[lang]) ? routes[lang] : 'index.html';
+                var basePath = (lang && routes[lang]) ? ('/' + routes[lang]) : '/';
 
-                // Smart path recovery for old URLs
-                if (pathname.indexOf('biography') !== -1 || pathname.indexOf('bio') !== -1 || pathname.indexOf('posts') !== -1) {
-                    window.location.replace('/' + baseFile + '#biography');
+                // Smart path recovery for old URLs (specific sections before generic /posts fallback)
+                if (pathname.indexOf('dhamma') !== -1 || pathname.indexOf('talk') !== -1) {
+                    window.location.replace(basePath + '#dhamma-talks');
                     return;
                 }
-                if (pathname.indexOf('dhamma') !== -1 || pathname.indexOf('talk') !== -1) {
-                    window.location.replace('/' + baseFile + '#dhamma-talks');
+                if (pathname.indexOf('ebook') !== -1 || pathname.indexOf('book') !== -1) {
+                    window.location.replace(basePath + '#ebooks');
                     return;
                 }
                 if (pathname.indexOf('presentation') !== -1) {
-                    window.location.replace('/' + baseFile + '#presentations');
+                    window.location.replace(basePath + '#presentations');
+                    return;
+                }
+                if (pathname.indexOf('biography') !== -1 || pathname.indexOf('bio') !== -1 || pathname.indexOf('posts') !== -1) {
+                    window.location.replace(basePath + '#biography');
                     return;
                 }
             } catch (e) {}

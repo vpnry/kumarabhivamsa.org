@@ -33,19 +33,23 @@
                     'ta': 'ta_index.html'
                 };
                 var lang = localStorage.getItem('preferred_lang');
-                var baseFile = (lang && routes[lang]) ? routes[lang] : 'index.html';
+                var basePath = (lang && routes[lang]) ? ('/' + routes[lang]) : '/';
 
-                // Smart path recovery for old URLs
-                if (pathname.indexOf('biography') !== -1 || pathname.indexOf('bio') !== -1 || pathname.indexOf('posts') !== -1) {
-                    window.location.replace('/' + baseFile + '#biography');
+                // Smart path recovery for old URLs (specific sections before generic /posts fallback)
+                if (pathname.indexOf('dhamma') !== -1 || pathname.indexOf('talk') !== -1) {
+                    window.location.replace(basePath + '#dhamma-talks');
                     return;
                 }
-                if (pathname.indexOf('dhamma') !== -1 || pathname.indexOf('talk') !== -1) {
-                    window.location.replace('/' + baseFile + '#dhamma-talks');
+                if (pathname.indexOf('ebook') !== -1 || pathname.indexOf('book') !== -1) {
+                    window.location.replace(basePath + '#ebooks');
                     return;
                 }
                 if (pathname.indexOf('presentation') !== -1) {
-                    window.location.replace('/' + baseFile + '#presentations');
+                    window.location.replace(basePath + '#presentations');
+                    return;
+                }
+                if (pathname.indexOf('biography') !== -1 || pathname.indexOf('bio') !== -1 || pathname.indexOf('posts') !== -1) {
+                    window.location.replace(basePath + '#biography');
                     return;
                 }
             } catch (e) {}

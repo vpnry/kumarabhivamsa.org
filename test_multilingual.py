@@ -7,7 +7,7 @@ import os
 import re
 from html.parser import HTMLParser
 
-BASE_DIR = "/home/administrator/kumarabhivamsa.org"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 EXPECTED_FILES = [
     "index.html",
@@ -184,30 +184,49 @@ def test_audio_and_menu_scripts():
     assert "!localStorage.getItem(STORAGE_KEY)" in ljs, "lang-menu.js must not overwrite existing preference on landing"
     print("audio.js and lang-menu.js verify completely.")
 
-def test_cloudflare_redirects_and_404():
-    print("--- Test 9: Verifying Cloudflare Pages _redirects, posts/biography, and 404.html ---")
+def test_github_pages_files_and_redirects():
+    print("--- Test 9: Verifying GitHub Pages CNAME, .nojekyll, lucide.min.js, posts/ redirects, and 404.html ---")
+    cname_path = os.path.join(BASE_DIR, "CNAME")
+    assert os.path.exists(cname_path), "CNAME file missing"
+    with open(cname_path, "r", encoding="utf-8") as f:
+        assert f.read().strip() == "kumarabhivamsa.org", "CNAME content mismatch"
+
+    nojekyll_path = os.path.join(BASE_DIR, ".nojekyll")
+    assert os.path.exists(nojekyll_path), ".nojekyll file missing"
+
     redirects_path = os.path.join(BASE_DIR, "_redirects")
-    assert os.path.exists(redirects_path), "_redirects file missing"
-    with open(redirects_path, "r", encoding="utf-8") as f:
-        r_content = f.read()
-    assert "/posts/biography/   /#biography   301" in r_content
-    assert "/posts/biography    /#biography   301" in r_content
-    assert "/posts/*            /#biography   301" in r_content
+    assert not os.path.exists(redirects_path), "Obsolete Cloudflare _redirects file should not exist"
 
-    # Check posts/biography/index.html
-    bio_path = os.path.join(BASE_DIR, "posts", "biography", "index.html")
-    assert os.path.exists(bio_path), "posts/biography/index.html missing"
-    with open(bio_path, "r", encoding="utf-8") as f:
-        b_content = f.read()
-    assert 'rel="stylesheet"' not in b_content, "posts/biography/index.html must not link external stylesheets"
-    assert '<meta http-equiv="refresh" content="0; url=/#biography">' in b_content
-    assert '<link rel="canonical" href="https://kumarabhivamsa.org/#biography">' in b_content
-    assert '<meta name="robots" content="noindex, follow">' in b_content
-    assert 'localStorage.getItem(\'preferred_lang\')' in b_content
+    lucide_path = os.path.join(BASE_DIR, "lucide.min.js")
+    assert os.path.exists(lucide_path), "lucide.min.js missing"
+    assert os.path.getsize(lucide_path) > 100000, "lucide.min.js suspiciously small"
+    with open(lucide_path, "r", encoding="utf-8") as f:
+        assert "createIcons" in f.read(), "lucide.min.js missing createIcons"
 
-    # Check posts/index.html
-    posts_path = os.path.join(BASE_DIR, "posts", "index.html")
-    assert os.path.exists(posts_path), "posts/index.html missing"
+    for fname in EXPECTED_FILES:
+        fpath = os.path.join(BASE_DIR, fname)
+        with open(fpath, "r", encoding="utf-8") as f:
+            html_content = f.read()
+        assert '<script src="./lucide.min.js"></script>' in html_content, f"{fname} missing local ./lucide.min.js"
+        assert "unpkg.com" not in html_content, f"{fname} still references unpkg.com"
+        assert "cloudflare" not in html_content.lower(), f"{fname} still references cloudflare"
+
+    redirect_expectations = [
+        (os.path.join("posts", "biography", "index.html"), "#biography"),
+        (os.path.join("posts", "index.html"), "#biography"),
+        (os.path.join("posts", "dhammatalks", "index.html"), "#dhamma-talks"),
+        (os.path.join("posts", "ebooks", "index.html"), "#ebooks"),
+    ]
+    for rel_path, anchor in redirect_expectations:
+        full_path = os.path.join(BASE_DIR, rel_path)
+        assert os.path.exists(full_path), f"{rel_path} missing"
+        with open(full_path, "r", encoding="utf-8") as f:
+            r_html = f.read()
+        assert 'rel="stylesheet"' not in r_html, f"{rel_path} must not link external stylesheets"
+        assert f'<meta http-equiv="refresh" content="0; url=/{anchor}">' in r_html, f"{rel_path} missing meta refresh to /{anchor}"
+        assert f'<link rel="canonical" href="https://kumarabhivamsa.org/{anchor}">' in r_html, f"{rel_path} missing canonical for {anchor}"
+        assert '<meta name="robots" content="noindex, follow">' in r_html, f"{rel_path} missing robots noindex"
+        assert "localStorage.getItem('preferred_lang')" in r_html, f"{rel_path} missing preferred_lang check"
 
     # Check 404.html
     not_found_path = os.path.join(BASE_DIR, "404.html")
@@ -215,11 +234,14 @@ def test_cloudflare_redirects_and_404():
     with open(not_found_path, "r", encoding="utf-8") as f:
         nf_content = f.read()
     assert 'rel="stylesheet"' not in nf_content, "404.html must not link external stylesheets"
-    assert "biography" in nf_content
     assert "dhamma-talks" in nf_content
     assert "ebooks" in nf_content
+    assert "presentations" in nf_content
+    assert "biography" in nf_content
     assert "window.location.replace" in nf_content
-    print("Cloudflare Pages _redirects, posts/biography/index.html, and 404.html are fully verified.")
+    assert nf_content.index("'dhamma'") < nf_content.index("'posts'"), "404.html must check 'dhamma' before 'posts'"
+    assert nf_content.index("'ebook'") < nf_content.index("'posts'"), "404.html must check 'ebook' before 'posts'"
+    print("GitHub Pages CNAME, .nojekyll, lucide.min.js, posts/ redirects, and 404.html are fully verified.")
 
 def test_sitemap_and_robots():
     print("--- Test 10: Verifying Google-friendly sitemap.xml and robots.txt ---")
@@ -269,6 +291,6 @@ if __name__ == "__main__":
     test_no_unescaped_entities_or_placeholders()
     test_localization_completeness()
     test_audio_and_menu_scripts()
-    test_cloudflare_redirects_and_404()
+    test_github_pages_files_and_redirects()
     test_sitemap_and_robots()
     print("\n>>> ALL TESTS PASSED! <<<")
