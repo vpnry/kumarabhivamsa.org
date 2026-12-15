@@ -208,7 +208,7 @@ FLAGS['ta.svg'] = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40"
 </g>
 </svg>'''
 
-out_dir = '/home/administrator/kumarabhivamsa.org/icons/flags'
+out_dir = '~/icons/flags'
 for filename, svg in FLAGS.items():
     filepath = os.path.join(out_dir, filename)
     with open(filepath, 'w', encoding='utf-8') as f:
